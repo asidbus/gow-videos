@@ -2015,14 +2015,14 @@
       "date_str": "29 Nov (Evening)",
       "title": "Part 41: The Ultimate Bounty 💰",
       "video_file": "/root/gow/out/drifter_part41.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 41: The Ultimate Bounty 💰\n\nWhen a thirty-million-dollar price tag is placed on your head, nowhere is safe. Would you run or fight back?\n\nFollow @citykahani for Part 42 tomorrow at 07:30 PM 🔔\n\n#shortdrama #hiddenidentity #plottwist #thrillerseries #miniseries",
       "created_at": "2026-11-10T10:56:19.773010",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-11-29T19:29:09.436622+05:30",
+      "instagram_media_id": "18027208649712476",
       "first_comment": "If you had a 30 million dollar bounty on your head, would you go into hiding or fight back?",
-      "first_comment_id": null,
+      "first_comment_id": "18125860846912903",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part41.mp4",
@@ -2041,7 +2041,14 @@
         "Mini Series",
         "Story Time"
       ],
-      "youtube_description": "Part 41: The Ultimate Bounty 💰\nWhen a thirty-million-dollar price tag is placed on your head, nowhere is safe. Would you run or fight back?\n\n🔔 Subscribe to @citykahani for Part 42!\n\n#Shorts #ShortDrama #PlotTwist #CrimeDrama #HiddenIdentity #ThrillerShorts #MiniSeries"
+      "youtube_description": "Part 41: The Ultimate Bounty 💰\nWhen a thirty-million-dollar price tag is placed on your head, nowhere is safe. Would you run or fight back?\n\n🔔 Subscribe to @citykahani for Part 42!\n\n#Shorts #ShortDrama #PlotTwist #CrimeDrama #HiddenIdentity #ThrillerShorts #MiniSeries",
+      "instagram_story_id": "18646406080041504",
+      "instagram_story_url": "https://www.instagram.com/stories/citykahani/4041135063294259283",
+      "instagram_story_status": "posted",
+      "youtube_status": "failed",
+      "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
+      "facebook_status": "failed",
+      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Ab_uiOpZ__KoXpIkkFRl9rR'}}"
     },
     {
       "id": "series_drifter_1794014570_part42",
@@ -20990,12 +20997,5 @@
     "target_ep": 41,
     "target_slot": "2026-11-29 19:30"
   },
-  "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30",
-  "cloud_bridge_lease": {
-    "holder_run_id": "46261349977",
-    "acquired_at": "2026-11-29T17:46:36.942807+05:30",
-    "expires_at": "2026-11-29T19:34:59.942807+05:30",
-    "target_ep": 41,
-    "target_slot": "2026-11-29 19:30"
-  }
+  "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30"
 }
