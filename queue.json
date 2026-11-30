@@ -2062,14 +2062,14 @@
       "date_str": "30 Nov (Evening)",
       "title": "Part 42: A Dangerous Game ♟️",
       "video_file": "/root/gow/out/drifter_part42.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 42: A Dangerous Game ♟️\n\nShe thinks she holds all the cards, but the tables are about to turn. Would you risk it all?\n\nFollow @citykahani for Part 43 tomorrow at 07:30 PM 🔔\n\n#supernaturaldrama #hiddenpower #royalblood #dramashorts #storytime",
       "created_at": "2026-11-10T10:56:19.773060",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-11-30T19:29:09.335020+05:30",
+      "instagram_media_id": "18069302177650999",
       "first_comment": "Would you trust a threat from a hostage?",
-      "first_comment_id": null,
+      "first_comment_id": "18125062136068887",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part42.mp4",
@@ -2088,7 +2088,11 @@
         "Mini Series",
         "Story Time"
       ],
-      "youtube_description": "Part 42: A Dangerous Game ♟️\nShe thinks she holds all the cards, but the tables are about to turn. Would you risk it all?\n\n🔔 Subscribe to @citykahani for Part 43!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries"
+      "youtube_description": "Part 42: A Dangerous Game ♟️\nShe thinks she holds all the cards, but the tables are about to turn. Would you risk it all?\n\n🔔 Subscribe to @citykahani for Part 43!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
+      "youtube_status": "failed",
+      "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
+      "facebook_status": "failed",
+      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AhS9vAuA1GqO4zgqpvPIDuX'}}"
     },
     {
       "id": "series_drifter_1794014570_part43",
@@ -20997,12 +21001,5 @@
     "target_ep": 42,
     "target_slot": "2026-11-30 19:30"
   },
-  "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30",
-  "cloud_bridge_lease": {
-    "holder_run_id": "46410145909",
-    "acquired_at": "2026-11-30T17:03:34.531669+05:30",
-    "expires_at": "2026-11-30T19:34:59.531669+05:30",
-    "target_ep": 42,
-    "target_slot": "2026-11-30 19:30"
-  }
+  "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30"
 }
