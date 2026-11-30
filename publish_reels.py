@@ -687,19 +687,23 @@ def process_due_items(queue_path: str, force_id: str = None, target_dt: datetime
             except Exception:
                 pass
 
-            # 1b. Instagram Story Publish (Auto cross-post Reel as Story)
+            # 1b. Instagram Story Publish (Disabled by default: auto-posting the full Reel
+            # to Stories cannibalizes follower feed views/likes and spikes 3s skip rates)
             story_url = None
-            try:
-                story_res = publish_story_to_instagram(cdn_url, token)
-                if story_res:
-                    item["instagram_story_id"] = story_res.get("id")
-                    item["instagram_story_url"] = story_res.get("permalink")
-                    item["instagram_story_status"] = "posted"
-                    story_url = story_res.get("permalink")
-            except Exception as st_err:
-                log(f"⚠️ Instagram Story post error: {st_err}")
-                item["instagram_story_status"] = "failed"
-                item["instagram_story_error"] = str(st_err)
+            if os.environ.get("AUTO_POST_STORY", "").strip().lower() in ("1", "true", "yes"):
+                try:
+                    story_res = publish_story_to_instagram(cdn_url, token)
+                    if story_res:
+                        item["instagram_story_id"] = story_res.get("id")
+                        item["instagram_story_url"] = story_res.get("permalink")
+                        item["instagram_story_status"] = "posted"
+                        story_url = story_res.get("permalink")
+                except Exception as st_err:
+                    log(f"⚠️ Instagram Story post error: {st_err}")
+                    item["instagram_story_status"] = "failed"
+                    item["instagram_story_error"] = str(st_err)
+            else:
+                log("ℹ️ Auto-post to Instagram Story disabled to protect Reel retention & likes.")
 
             # 2. YouTube Shorts Publish (if configured)
             yt_url = None
@@ -871,7 +875,7 @@ def main():
     target_dt, next_item = upcoming[0]
     wait_seconds = (target_dt - now_ist).total_seconds()
 
-    MAX_BRIDGE_SECONDS = 19800
+    MAX_BRIDGE_SECONDS = 20400  # 5h 40m (fits cleanly within GitHub's 6h runner limit)
 
     # ------------------------------------------------------------------
     # BRANCH A: Reel is scheduled within 5.5 hours (Direct Bridge Phase)
