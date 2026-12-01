@@ -1,0 +1,27 @@
+# Optional standalone GitHub Actions workflow for IG Optimizer Agent.
+# Note: ig_optimizer_agent.py already runs automatically inside publish_reels.py
+# on the existing Publish workflow. To also run this as a standalone workflow,
+# copy this file to .github/workflows/optimize_reels.yml via GitHub Web UI
+# (or with a PAT that has the `workflow` scope).
+name: Optimize Reels
+on:
+  schedule:
+    - cron: '30 5 * * *'  # 11:00 AM IST daily (~15.5h after 19:30 IST post)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python ig_optimizer_agent.py --force
+        env:
+          ACCOUNTS_JSON: ${{ secrets.ACCOUNTS_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

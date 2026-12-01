@@ -402,7 +402,7 @@ def git_commit_and_push(filepath: str, commit_message: str, trigger_ci: bool = F
         subprocess.run(["git", "config", "user.name", gh_user], check=True)
         subprocess.run(["git", "config", "user.email", f"{gh_user}@users.noreply.github.com"], check=True)
         
-        subprocess.run(["git", "pull", "--rebase", "origin", "main"], capture_output=True, text=True, timeout=30)
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
         subprocess.run(["git", "add", filepath], check=True)
         diff_check = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if diff_check.returncode == 0:
@@ -852,6 +852,21 @@ def main():
         log("Exiting cleanly: Another runner is already bridging this slot.")
         sys.exit(0)
 
+    # Autonomous IG Performance Optimizer (runs at most once per 16h when latest reel is >=8h old)
+    try:
+        import ig_optimizer_agent
+        opt_res = ig_optimizer_agent.maybe_optimize(
+            queue_path=args.queue,
+            accounts=load_accounts_config(),
+            commit_and_push_fn=git_commit_and_push,
+            telegram_fn=send_telegram_alert,
+        )
+        if opt_res:
+            with open(args.queue, "r", encoding="utf-8") as f_opt:
+                queue_data = json.load(f_opt)
+    except Exception as opt_err:
+        log(f"⚠️ IG Optimizer warning (non-fatal): {opt_err}")
+
     now_ist = datetime.datetime.now(IST)
     now_str = now_ist.strftime("%Y-%m-%d %H:%M")
 
@@ -900,7 +915,7 @@ def main():
                 log(f"🌉 [CloudBridge Direct Heartbeat] Holding alive for {next_item.get('scheduled_for')} IST (T-{rem/60:.1f}m remaining)...")
 
                 try:
-                    subprocess.run(["git", "pull", "--rebase", "origin", "main"], capture_output=True, text=True, timeout=30)
+                    subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
                     with open(args.queue, "r", encoding="utf-8") as f_check:
                         fresh_q = json.load(f_check)
                     target_check = next((it for it in fresh_q.get("items", []) if it.get("id") == next_item.get("id")), None)
@@ -946,7 +961,7 @@ def main():
             log(f"🏃 [CloudRelay Heartbeat] Holding relay (T-{rem_hold/60:.1f}m until baton pass, Ep #{next_item.get('ep_num')} at {next_item.get('scheduled_for')} IST)...")
 
             try:
-                subprocess.run(["git", "pull", "--rebase", "origin", "main"], capture_output=True, text=True, timeout=30)
+                subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
                 with open(args.queue, "r", encoding="utf-8") as f_check:
                     fresh_q = json.load(f_check)
                 target_check = next((it for it in fresh_q.get("items", []) if it.get("id") == next_item.get("id")), None)
