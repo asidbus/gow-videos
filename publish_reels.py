@@ -413,6 +413,7 @@ def git_commit_and_push(filepath: str, commit_message: str, trigger_ci: bool = F
         subprocess.run(["git", "commit", "-m", final_msg], check=True)
 
         if token:
+            subprocess.run(["git", "config", "--local", "--unset-all", "http.https://github.com/.extraheader"], capture_output=True)
             remote_url = f"https://{gh_user}:{token}@github.com/{repo}.git"
             subprocess.run(["git", "push", remote_url, "main"], check=True)
         else:
