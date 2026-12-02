@@ -2152,14 +2152,14 @@
       "date_str": "02 Dec (Morning)",
       "title": "Part 44: The Seal Is Broken: He Just Warned The Most Dangerous Man Alive 👁️⚡",
       "video_file": "/root/gow/out/drifter_part44.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 44: The Seal Is Broken: He Just Warned The Most Dangerous Man Alive 👁️⚡\n\nWatch till the end to see the exact moment absolute terror takes over the wrong crew's faces.\nWait until the final 5 seconds... Save this reel! 🔖\n\nFollow @citykahani for Part 45 tomorrow at 09:00 AM 🔔\n\n#supernaturaldrama #hiddenpower #royalblood #dramashorts #storytime",
       "created_at": "2026-11-10T10:56:19.773163",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-02T08:59:09.508439+05:30",
+      "instagram_media_id": "18157686295499147",
       "first_comment": "Call their bluff or destroy them instantly?",
-      "first_comment_id": null,
+      "first_comment_id": "18084936671545561",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part44.mp4",
@@ -2180,7 +2180,11 @@
       ],
       "youtube_description": "Part 44: Warning the Wrong Guy ⚠️\nSome people think they're untouchable until they cross the wrong crew. Would you back down here?\n\n🔔 Subscribe to @citykahani for Part 45!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 2,
-      "optimizer_video_version": 2
+      "optimizer_video_version": 2,
+      "youtube_status": "failed",
+      "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
+      "facebook_status": "failed",
+      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'ApH9jUlelsYxpWO7qfSB0kt'}}"
     },
     {
       "id": "series_drifter_1794014570_part45",
@@ -21031,12 +21035,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 1
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "46764542252",
-    "acquired_at": "2026-12-02T04:25:33.111130+05:30",
-    "expires_at": "2026-12-02T09:04:59.111130+05:30",
-    "target_ep": 44,
-    "target_slot": "2026-12-02 09:00"
   }
 }
