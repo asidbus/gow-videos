@@ -2243,14 +2243,14 @@
       "date_str": "03 Dec (Afternoon)",
       "title": "Part 46: A Monster Unleashed 💥",
       "video_file": "/root/gow/out/drifter_part46.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 46: A Monster Unleashed 💥\n\nNo ordinary human could survive this. Are they fighting a monster? Bookmark this twist — you'll need it for Part 47. 🔖\n\nFollow @citykahani for Part 47 tonight at 09:30 PM IST 🔔\n\n#supernaturaldrama #hiddenpower #royalblood #dramashorts #storytime",
       "created_at": "2026-11-10T10:56:19.773376",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-03T16:34:09.909389+05:30",
+      "instagram_media_id": "18114184751236233",
       "first_comment": "Human or something else? Drop your theory!",
-      "first_comment_id": null,
+      "first_comment_id": "18123077923954751",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part46.mp4",
@@ -2272,7 +2272,11 @@
       "youtube_description": "Part 46: A Monster Unleashed 💥\nNo ordinary human could survive this. Are they fighting a monster?\n\n🔔 Subscribe to @citykahani for Part 47!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 2,
       "optimizer_video_version": 3,
-      "banner_fixed": true
+      "banner_fixed": true,
+      "youtube_status": "failed",
+      "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
+      "facebook_status": "failed",
+      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'A7RW0UfAwewjExgeEwaDmMn'}}"
     },
     {
       "id": "series_drifter_1794014570_part47",
@@ -21049,12 +21053,5 @@
       "metadata_updated_count": 5,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "47090456990",
-    "acquired_at": "2026-12-03T16:24:20.492344+05:30",
-    "expires_at": "2026-12-03T16:39:59.492344+05:30",
-    "target_ep": 46,
-    "target_slot": "2026-12-03 16:35"
   }
 }
