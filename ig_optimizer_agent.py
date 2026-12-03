@@ -5,16 +5,17 @@ Autonomous Instagram Reels Performance Optimizer Agent (GitHub Actions + Local)
 Continuously audits live Instagram Graph API performance (views, reach, likes,
 saves, shares, 3s skip rate, avg watch time) against queue.json and local MP4
 metadata, then dynamically optimizes upcoming unposted Reels to maximize reach:
-1. Slot & Cadence Optimization: compares morning (09:00 IST) vs evening (19:30 IST)
-   median views and skip rates; shifts upcoming slots toward the winning window.
+1. Cadence & Peak Timing Optimization: enforces 3 posts/day (morning, afternoon,
+   evening) anchored to Instagram online_followers peaks (and empirical Reel
+   views) so every drop hits maximum active users.
 2. Hashtag Bandit Selection: scores niche hashtag pools by historical views/reach,
    retires underperforming/off-niche tags, and rotates top-performing fantasy/drama pools.
 3. Hook, Caption & Poll Optimization: uses Gemini (when GEMINI_API_KEY is set) or
    empirical retention templates to rewrite weak titles/captions/CTAs/first comments
-   on upcoming posts and syncs appointment text ("09:00 AM" / "07:30 PM").
-4. Video Optimization (ffmpeg): trims leading dead silence (>0.25s) to cut 3s skip
-   rates, enforces 48 kHz AAC +faststart, and fixes unclipped 2-line solid banners
-   on upcoming MP4s (e.g. Parts 61+) before they publish.
+   on upcoming posts and syncs exact 3x/day appointment text.
+4. Video Optimization (ffmpeg): trims voice-band leading dead silence, adds 0-2.5s
+   kinetic punch-in motion, caps duration <= 30s when skip rate is high, enforces
+   48 kHz AAC +faststart, and applies crisp 2-line solid curiosity banners.
 """
 
 import argparse
@@ -25,6 +26,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import textwrap
 from typing import Dict, List, Optional, Tuple
 
@@ -32,7 +34,17 @@ import requests
 
 API_BASE = "https://graph.instagram.com/v21.0"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-OPTIMIZER_VERSION = 2
+OPTIMIZER_VERSION = 3
+
+# Default peak IST windows validated against @citykahani online_followers + hourly reach:
+# - Morning 10:30 IST (online peak in 08:30-11:30 window; US evening + IN mid-morning + AU afternoon)
+# - Afternoon 16:00 IST (climbs out of 13:30 trough; EU midday + IN 4pm + BR morning)
+# - Evening 21:30 IST (launches into 134->152 overnight peak plateau; US + EU + IN overlap)
+DEFAULT_DAILY_SLOTS = [
+    ("morning", "10:30", "Morning"),
+    ("afternoon", "16:00", "Afternoon"),
+    ("evening", "21:30", "Evening"),
+]
 
 FANTASY_TAG_POOLS = {
     "dark_fantasy_core": "#darkfantasy #hiddenidentity #plottwist #fantasyseries #miniseries",
@@ -143,6 +155,66 @@ def fetch_account_and_reels(token: str, limit: int = 45) -> Tuple[dict, List[dic
     return acc, posts
 
 
+def fetch_online_follower_peaks(token: str, ig_user_id: Optional[str] = None) -> List[Tuple[str, str, str]]:
+    """
+    Queries Instagram Graph API online_followers (hourly PST UTC-8 buckets),
+    maps them to IST (+13:30), and picks peak timings in Morning, Afternoon, and Evening
+    while keeping daytime spacing <= 5h30m for single-runner CloudBridge execution.
+    """
+    default = list(DEFAULT_DAILY_SLOTS)
+    try:
+        uid = ig_user_id
+        if not uid:
+            me = requests.get(f"{API_BASE}/me", params={"fields": "id", "access_token": token}, timeout=15).json()
+            uid = me.get("id")
+        if not uid:
+            return default
+        resp = requests.get(
+            f"{API_BASE}/{uid}/insights",
+            params={"metric": "online_followers", "period": "lifetime", "access_token": token},
+            timeout=15,
+        ).json()
+        vals = None
+        for entry in (resp.get("data") or [{}])[0].get("values", []):
+            if isinstance(entry.get("value"), dict) and entry["value"]:
+                vals = entry["value"]
+        if not vals:
+            return default
+
+        ist_counts: Dict[int, int] = {}
+        for h_str, cnt in vals.items():
+            ist_mins = (int(h_str) * 60 + 810) % 1440
+            ist_counts[ist_mins] = int(cnt)
+
+        def best_in_window(min_m: int, max_m: int, fallback_m: int) -> int:
+            cands = [
+                (ist_counts.get(m, 0) + ist_counts.get((m + 60) % 1440, 0), ist_counts.get(m, 0), m)
+                for m in ist_counts if min_m <= m <= max_m
+            ]
+            if not cands:
+                return fallback_m
+            cands.sort(reverse=True)
+            return cands[0][2]
+
+        def fmt_m(m: int) -> str:
+            return f"{m // 60:02d}:{m % 60:02d}"
+
+        m_min = best_in_window(510, 690, 630)     # 08:30-11:30 IST (default 10:30)
+        a_min = best_in_window(870, 990, 960)     # 14:30-16:30 IST (default 16:00)
+        e_min = best_in_window(1170, 1320, 1290)  # 19:30-22:00 IST (default 21:30)
+        if a_min - m_min > 335:
+            a_min = m_min + 330
+        if e_min - a_min > 335:
+            e_min = min(1350, a_min + 330)
+        return [
+            ("morning", fmt_m(m_min), "Morning"),
+            ("afternoon", fmt_m(a_min), "Afternoon"),
+            ("evening", fmt_m(e_min), "Evening"),
+        ]
+    except Exception:
+        return default
+
+
 def median(vals: List[float]) -> float:
     if not vals:
         return 0.0
@@ -152,13 +224,14 @@ def median(vals: List[float]) -> float:
     return float(s[mid]) if n % 2 == 1 else (s[mid - 1] + s[mid]) / 2.0
 
 
-def analyze_performance(posts: List[dict]) -> dict:
+def analyze_performance(posts: List[dict], daily_slots: Optional[List[Tuple[str, str, str]]] = None) -> dict:
     reels = [p for p in posts if p["views"] > 0]
     recent_3 = reels[:3]
     recent_7 = reels[:7]
+    slots_cfg = daily_slots or list(DEFAULT_DAILY_SLOTS)
 
     slot_stats = {}
-    for sl in ("morning", "evening", "late_night"):
+    for sl in ("morning", "afternoon", "evening", "late_night"):
         sub = [p for p in reels if p["ist_slot"] == sl]
         if sub:
             skips = [p["skip_rate"] for p in sub if p["skip_rate"] is not None]
@@ -186,24 +259,7 @@ def analyze_performance(posts: List[dict]) -> dict:
     recent_3_skip = round(sum(skips_3) / len(skips_3), 1) if skips_3 else 0.0
     recent_3_watch = round(sum(p["avg_watch_s"] for p in recent_3) / max(1, len(recent_3)), 1)
 
-    # Determine optimal daily slot
-    m_stat = slot_stats.get("morning", {})
-    e_stat = slot_stats.get("evening", {})
-    recommended_slot = "evening"
-    slot_reason = "Default evening peak (19:30 IST)"
-    if m_stat.get("count", 0) >= 3 and e_stat.get("count", 0) >= 3:
-        m_med = m_stat.get("median_views", 0)
-        e_med = e_stat.get("median_views", 0)
-        m_skip = m_stat.get("avg_skip") or 50.0
-        e_skip = e_stat.get("avg_skip") or 50.0
-        # Switch to morning if recent 3 evening-era reels are sluggish AND morning historically wins
-        if recent_3_reach < 150 and (m_med > e_med * 1.25 or (m_skip + 3.0 < e_skip and m_med >= e_med)):
-            recommended_slot = "morning"
-            slot_reason = (
-                f"Morning 09:00 IST outperforms evening (median {m_med} vs {e_med} views, "
-                f"skip {m_skip}% vs {e_skip}%) while recent reach is {recent_3_reach}"
-            )
-
+    slot_desc = " / ".join(f"{s[2]} {s[1]}" for s in slots_cfg)
     ranked_pools = sorted(pool_scores.items(), key=lambda x: x[1], reverse=True)
     top_reels = sorted(reels, key=lambda x: x["views"], reverse=True)[:5]
 
@@ -218,21 +274,27 @@ def analyze_performance(posts: List[dict]) -> dict:
         },
         "recent_7_avg_views": round(sum(p["views"] for p in recent_7) / max(1, len(recent_7)), 1),
         "slot_stats": slot_stats,
-        "recommended_slot": recommended_slot,
-        "slot_reason": slot_reason,
+        "daily_slots": slots_cfg,
+        "recommended_slot": f"3x_daily ({slot_desc} IST)",
+        "slot_reason": f"Morning/Afternoon/Evening peaks via online_followers ({slot_desc} IST)",
         "ranked_tag_pools": ranked_pools,
         "top_hooks": [p["title"] for p in top_reels],
     }
 
 
-def detect_leading_silence(mp4_path: str) -> float:
-    """Returns duration (seconds) of initial silence starting at t=0.0, if any."""
+def detect_leading_silence(mp4_path: str, clip_dur: float = 30.0) -> float:
+    """Returns duration (seconds) of voice-band leading non-speech intro, capped safely."""
     if not shutil.which("ffmpeg"):
         return 0.0
     try:
+        # Filter to speech band (300-3000 Hz) so procedural BGM bass/drone doesn't mask silent actors
         res = subprocess.run(
-            ["ffmpeg", "-i", mp4_path, "-t", "3", "-af", "silencedetect=noise=-32dB:d=0.25", "-f", "null", "-"],
-            capture_output=True, text=True, timeout=20,
+            [
+                "ffmpeg", "-i", mp4_path, "-t", "9",
+                "-af", "highpass=f=300,lowpass=f=3000,silencedetect=noise=-34dB:d=0.4",
+                "-f", "null", "-",
+            ],
+            capture_output=True, text=True, timeout=25,
         )
         start_0 = False
         for line in res.stderr.splitlines():
@@ -241,7 +303,9 @@ def detect_leading_silence(mp4_path: str) -> float:
             elif start_0 and "silence_end:" in line:
                 m = re.search(r"silence_end:\s*([0-9.]+)", line)
                 if m:
-                    return min(1.5, float(m.group(1)))
+                    raw = max(0.0, float(m.group(1)) - 0.35)
+                    max_safe = max(0.0, clip_dur - 17.5)
+                    return min(raw, 7.5, max_safe)
         return 0.0
     except Exception:
         return 0.0
@@ -282,12 +346,13 @@ def _esc_drawtext(s: str) -> str:
     return s.replace("\\", "").replace("'", "").replace(":", " -").replace("%", "pct")
 
 
-def optimize_upcoming_video(mp4_path: str, item: dict, skip_rate_high: bool) -> Tuple[bool, List[str]]:
+def optimize_upcoming_video(mp4_path: str, item: dict, skip_rate_high: bool, gemini_key: str = "") -> Tuple[bool, List[str]]:
     """
-    Applies non-destructive or targeted ffmpeg optimizations to an upcoming MP4:
-    - Trims leading dead silence (>0.25s) to cut 3s skip rate
-    - Ensures 48 kHz AAC +faststart
-    - Replaces unfixed clipped single-line banners (e.g. Part 61+) with clean 2-line solid bars
+    Applies targeted ffmpeg optimizations to an upcoming MP4:
+    - Trims voice-band leading non-speech intro (>0.35s) to cut 3s skip rate
+    - Adds fast 0-2.5s kinetic punch-in zoom on linear filtergraph (no concat deadlock)
+    - Ensures 48 kHz AAC +faststart and <=30s sweet-spot duration when skip rate is high
+    - Replaces unfixed banners with clean 2-line solid bars
     """
     if not shutil.which("ffmpeg") or not os.path.exists(mp4_path):
         return False, []
@@ -299,86 +364,100 @@ def optimize_upcoming_video(mp4_path: str, item: dict, skip_rate_high: bool) -> 
         return False, []
 
     notes = []
-    lead_sil = detect_leading_silence(mp4_path) if skip_rate_high else 0.0
+    dur = info.get("duration", 0.0)
+    lead_sil = detect_leading_silence(mp4_path, clip_dur=dur) if skip_rate_high else 0.0
     needs_audio_fix = (info.get("sample_rate") != 48000)
 
-    # Fix clipped legacy single-line banners on Drifter Part 61+ (or items flagged unfixed)
     ep = item.get("ep_num") or 0
     needs_banner_fix = (
         item.get("series_id") == "series_drifter_1794014570"
-        and ep >= 61
-        and not item.get("banner_fixed")
+        and ((ep >= 61 and not item.get("banner_fixed")) or skip_rate_high)
         and os.path.exists(DEFAULT_FONT)
     )
+    needs_motion_hook = skip_rate_high
 
-    # Cap total duration around 32s if clip is overly long (>36s) and recent skip is high
-    dur = info.get("duration", 0.0)
+    eff_dur = max(0.0, dur - lead_sil)
     trim_tail = None
-    if skip_rate_high and dur > 36.0:
-        trim_tail = 32.5
-        notes.append(f"capped duration {dur:.1f}s->32.5s")
+    if skip_rate_high and eff_dur > 33.0:
+        trim_tail = 30.0
+        notes.append(f"capped duration {eff_dur:.1f}s->30.0s")
 
-    if lead_sil > 0.25:
-        notes.append(f"trimmed {lead_sil:.2f}s leading silence")
+    if lead_sil > 0.35:
+        notes.append(f"trimmed {lead_sil:.2f}s pre-speech intro")
+    if needs_motion_hook:
+        notes.append("0-2.5s kinetic hook zoom")
     if needs_audio_fix:
         notes.append(f"audio {info.get('sample_rate')}Hz->48kHz")
     if needs_banner_fix:
-        notes.append("solid 2-line unclipped banner")
+        notes.append("solid 2-line curiosity banner")
 
-    if not (needs_audio_fix or needs_banner_fix or lead_sil > 0.25 or trim_tail):
+    if not (needs_audio_fix or needs_banner_fix or needs_motion_hook or lead_sil > 0.35 or trim_tail):
         item["optimizer_video_version"] = OPTIMIZER_VERSION
         return False, []
 
     tmp_out = f"{mp4_path}.opt_tmp.mp4"
     cmd = ["ffmpeg", "-y"]
-    if lead_sil > 0.25:
+    if lead_sil > 0.35:
         cmd += ["-ss", f"{lead_sil:.2f}"]
     cmd += ["-i", mp4_path]
     if trim_tail:
         cmd += ["-t", f"{trim_tail:.2f}"]
 
-    if needs_banner_fix:
-        raw_hook = re.sub(r"^Part\s*\d+\s*:\s*", "", item.get("title", ""), flags=re.I)
-        lines = clean_ascii_wrap(raw_hook, width=28)
-        l1 = _esc_drawtext(lines[0].upper()) if len(lines) > 0 else "WATCH TILL THE END"
-        l2 = _esc_drawtext(lines[1].upper()) if len(lines) > 1 else ""
-        fs = 24 if max(len(l1), len(l2)) > 27 else 27
-        if l2:
-            vf = (
-                f"drawbox=x=0:y=64:w=720:h=96:color=black:t=fill,"
-                f"drawtext=fontfile='{DEFAULT_FONT}':text='{l1}':"
-                f"x=(w-text_w)/2:y=78:fontsize={fs}:fontcolor=#FFDD00,"
-                f"drawtext=fontfile='{DEFAULT_FONT}':text='{l2}':"
-                f"x=(w-text_w)/2:y=116:fontsize={fs}:fontcolor=#FFFFFF"
+    with tempfile.TemporaryDirectory() as td:
+        vf_parts = []
+        if needs_motion_hook:
+            vf_parts.append(
+                "scale=w='if(lte(t,2.5),trunc(720*(1+0.07*sin(PI*t/2.5))/2)*2,720)':h=-2:eval=frame,"
+                "crop=720:1280:(iw-720)/2:(ih-1280)/2"
             )
+        if needs_banner_fix:
+            raw_hook = re.sub(r"^Part\s*\d+\s*:\s*", "", item.get("title", ""), flags=re.I)
+            lines = clean_ascii_wrap(raw_hook, width=28)
+            l1_txt = lines[0].upper() if len(lines) > 0 else "WATCH UNTIL THE END..."
+            l2_txt = lines[1].upper() if len(lines) > 1 else ""
+            f_l1 = os.path.join(td, "l1.txt")
+            open(f_l1, "w", encoding="utf-8").write(l1_txt)
+            fs = 24 if max(len(l1_txt), len(l2_txt)) > 27 else 27
+            if l2_txt:
+                f_l2 = os.path.join(td, "l2.txt")
+                open(f_l2, "w", encoding="utf-8").write(l2_txt)
+                vf_parts.append(
+                    f"drawbox=x=0:y=64:w=720:h=96:color=black:t=fill,"
+                    f"drawtext=fontfile='{DEFAULT_FONT}':textfile='{f_l1}':"
+                    f"x=(w-text_w)/2:y=78:fontsize={fs}:fontcolor=#FFDD00,"
+                    f"drawtext=fontfile='{DEFAULT_FONT}':textfile='{f_l2}':"
+                    f"x=(w-text_w)/2:y=116:fontsize={fs}:fontcolor=#FFFFFF"
+                )
+            else:
+                vf_parts.append(
+                    f"drawbox=x=0:y=64:w=720:h=92:color=black:t=fill,"
+                    f"drawtext=fontfile='{DEFAULT_FONT}':textfile='{f_l1}':"
+                    f"x=(w-text_w)/2:y=96:fontsize={fs}:fontcolor=#FFDD00"
+                )
+
+        if vf_parts:
+            cmd += ["-vf", ",".join(vf_parts), "-c:v", "libx264", "-preset", "superfast", "-crf", "21"]
+        elif lead_sil > 0.35 or trim_tail:
+            cmd += ["-c:v", "libx264", "-preset", "superfast", "-crf", "21"]
         else:
-            vf = (
-                f"drawbox=x=0:y=64:w=720:h=92:color=black:t=fill,"
-                f"drawtext=fontfile='{DEFAULT_FONT}':text='{l1}':"
-                f"x=(w-text_w)/2:y=96:fontsize={fs}:fontcolor=#FFDD00"
-            )
-        cmd += ["-vf", vf, "-c:v", "libx264", "-preset", "superfast", "-crf", "21"]
-    elif lead_sil > 0.25 or trim_tail:
-        cmd += ["-c:v", "libx264", "-preset", "superfast", "-crf", "21"]
-    else:
-        cmd += ["-c:v", "copy"]
+            cmd += ["-c:v", "copy"]
 
-    cmd += ["-map_metadata", "-1", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-movflags", "+faststart", tmp_out]
+        cmd += ["-map_metadata", "-1", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-movflags", "+faststart", tmp_out]
 
-    try:
-        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=180)
-        if res.returncode == 0 and os.path.exists(tmp_out) and os.path.getsize(tmp_out) > 200_000:
-            shutil.move(tmp_out, mp4_path)
-            item["optimizer_video_version"] = OPTIMIZER_VERSION
-            if needs_banner_fix:
-                item["banner_fixed"] = True
-            return True, notes
-        if os.path.exists(tmp_out):
-            os.remove(tmp_out)
-    except Exception as e:
-        log(f"Video optimization error on {mp4_path}: {e}")
-        if os.path.exists(tmp_out):
-            os.remove(tmp_out)
+        try:
+            res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=300)
+            if res.returncode == 0 and os.path.exists(tmp_out) and os.path.getsize(tmp_out) > 200_000:
+                shutil.move(tmp_out, mp4_path)
+                item["optimizer_video_version"] = OPTIMIZER_VERSION
+                if needs_banner_fix:
+                    item["banner_fixed"] = True
+                return True, notes
+            if os.path.exists(tmp_out):
+                os.remove(tmp_out)
+        except Exception as e:
+            log(f"Video optimization error on {mp4_path}: {e}")
+            if os.path.exists(tmp_out):
+                os.remove(tmp_out)
     return False, []
 
 
@@ -457,44 +536,64 @@ def apply_optimizations(
     if not upcoming:
         return changes
 
-    # 1. Slot Optimization: shift future items (> tomorrow) to recommended slot if needed
-    rec_slot = analysis["recommended_slot"]
-    rec_time = "09:00" if rec_slot == "morning" else "19:30"
-    tomorrow_date = (now_ist + datetime.timedelta(days=1)).date()
+    # 1. Strict 3x/day Cadence & Peak Timing (Morning, Afternoon, Evening)
+    daily_slots = analysis.get("daily_slots") or list(DEFAULT_DAILY_SLOTS)
+    lease_ep = (q_data.get("cloud_bridge_lease") or {}).get("target_ep")
 
-    # Check if next day+ items are on a different slot than recommended_slot
-    next_batch = upcoming[:10]
-    if any(it.get("slot") != rec_slot for it in next_batch):
-        # Preserve today's item if it's already scheduled later today, shift starting tomorrow_date
-        cur_date = tomorrow_date
-        for it in upcoming:
-            sched = it.get("scheduled_for", "")
-            try:
-                dt = datetime.datetime.strptime(sched, "%Y-%m-%d %H:%M").replace(tzinfo=IST)
-            except Exception:
-                continue
-            if dt.date() <= now_ist.date():
-                # Keep today's evening post intact if already today
-                continue
-            # Ensure strictly after previous item
-            new_dt = datetime.datetime.strptime(f"{cur_date.strftime('%Y-%m-%d')} {rec_time}", "%Y-%m-%d %H:%M").replace(tzinfo=IST)
-            if (new_dt - now_ist).total_seconds() >= 10800:
-                new_sched = new_dt.strftime("%Y-%m-%d %H:%M")
-                if it.get("scheduled_for") != new_sched or it.get("slot") != rec_slot:
-                    it["scheduled_for"] = new_sched
-                    it["slot"] = rec_slot
-                    it["date_str"] = f"{new_dt.strftime('%d %b')} ({rec_slot.capitalize()})"
-                    changes["slot_shifted_count"] += 1
-            cur_date = cur_date + datetime.timedelta(days=1)
+    def build_future_slot_grid(start_after_dt: datetime.datetime, count: int) -> List[Tuple[datetime.datetime, str, str]]:
+        out = []
+        d = start_after_dt.date()
+        while len(out) < count:
+            for s_key, s_time, s_label in daily_slots:
+                dt = datetime.datetime.strptime(f"{d.strftime('%Y-%m-%d')} {s_time}", "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+                if dt > start_after_dt:
+                    out.append((dt, s_key, s_label))
+                    if len(out) >= count:
+                        break
+            d += datetime.timedelta(days=1)
+        return out
 
-    # 2. Metadata & Tag Bandit Optimization on next 5 upcoming items
-    target_items = upcoming[:5]
+    # Preserve imminent items within 3.5h (12600s) or actively leased by CloudBridge unless expired
+    anchor_dt = now_ist + datetime.timedelta(minutes=90)
+    preserved_indices = set()
+    for idx, it in enumerate(upcoming):
+        sched = it.get("scheduled_for", "")
+        try:
+            dt = datetime.datetime.strptime(sched, "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+        except Exception:
+            continue
+        is_imminent = (dt - now_ist).total_seconds() < 12600
+        is_leased = lease_ep is not None and it.get("ep_num") == lease_ep and (dt - now_ist).total_seconds() < 36000
+        if is_imminent or is_leased:
+            preserved_indices.add(idx)
+            if dt > anchor_dt:
+                anchor_dt = dt
+
+    to_assign = [it for idx, it in enumerate(upcoming) if idx not in preserved_indices]
+    grid = build_future_slot_grid(anchor_dt + datetime.timedelta(minutes=120), len(to_assign))
+    for it, (dt, s_key, s_label) in zip(to_assign, grid):
+        new_sched = dt.strftime("%Y-%m-%d %H:%M")
+        new_dstr = f"{dt.strftime('%d %b')} ({s_label})"
+        if it.get("scheduled_for") != new_sched or it.get("slot") != s_key:
+            it["scheduled_for"] = new_sched
+            it["slot"] = s_key
+            it["date_str"] = new_dstr
+            changes["slot_shifted_count"] += 1
+
+    upcoming.sort(key=lambda x: (x.get("scheduled_for", ""), x.get("ep_num", 0)))
+
+    # 2. Metadata & Tag Bandit Optimization on next 6 upcoming items
+    target_items = upcoming[:6]
     to_gemini = [it for it in target_items if it.get("optimizer_meta_version", 0) < OPTIMIZER_VERSION]
     gem_rewrites = rewrite_with_gemini(to_gemini[:3], analysis, gemini_key) if gemini_key else {}
 
     ranked_pool_names = [p[0] for p in analysis["ranked_tag_pools"]] or list(FANTASY_TAG_POOLS.keys())
-    skip_high = analysis["recent_3_avg"]["skip_rate"] > 35.0
+    skip_high = analysis["recent_3_avg"]["skip_rate"] > 30.0
     low_saves = (analysis["latest_post"] or {}).get("saved", 0) < 3
+
+    def fmt_12h(hhmm: str) -> str:
+        t = datetime.datetime.strptime(hhmm, "%H:%M")
+        return t.strftime("%I:%M %p")
 
     for idx, it in enumerate(upcoming[:6]):
         if it.get("series_id") != "series_drifter_1794014570":
@@ -502,13 +601,24 @@ def apply_optimizations(
         ep = it.get("ep_num", 1)
         handle = it.get("cta_handle") or "@citykahani"
 
-        # Determine exact appointment time of the NEXT episode so CTA never lies
+        # Determine exact appointment time of the NEXT episode so CTA matches 3x/day schedule
         next_it = upcoming[idx + 1] if idx + 1 < len(upcoming) else None
-        if next_it:
-            next_slot = next_it.get("slot", rec_slot)
-            appt = "tomorrow at 09:00 AM 🔔" if next_slot == "morning" else "tomorrow at 07:30 PM 🔔"
+        if next_it and next_it.get("scheduled_for"):
+            try:
+                cur_dt = datetime.datetime.strptime(it["scheduled_for"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+                nxt_dt = datetime.datetime.strptime(next_it["scheduled_for"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+                hhmm_12 = nxt_dt.strftime("%I:%M %p IST")
+                if nxt_dt.date() == cur_dt.date():
+                    day_word = "tonight" if nxt_dt.hour >= 18 else "today"
+                    appt = f"{day_word} at {hhmm_12} 🔔"
+                elif (nxt_dt.date() - cur_dt.date()).days == 1:
+                    appt = f"tomorrow at {hhmm_12} 🔔"
+                else:
+                    appt = f"on {nxt_dt.strftime('%d %b')} at {hhmm_12} 🔔"
+            except Exception:
+                appt = f"at {fmt_12h(daily_slots[0][1])} IST 🔔"
         else:
-            appt = "tomorrow 🔔"
+            appt = "soon 🔔"
 
         # Apply Gemini rewrite if available
         gr = gem_rewrites.get(it["id"], {})
@@ -552,18 +662,18 @@ def apply_optimizations(
             it["optimizer_meta_version"] = OPTIMIZER_VERSION
             changes["metadata_updated_ids"].append(it["id"])
 
-    # 3. Video-level optimization on next 2 upcoming MP4s
+    # 3. Video-level optimization on next 3 upcoming MP4s
     repo_dir = os.path.dirname(os.path.abspath(queue_path))
     if optimize_videos and not dry_run:
         vid_checked = 0
         for it in upcoming:
-            if vid_checked >= 2:
+            if vid_checked >= 3:
                 break
             fn = it.get("video_filename") or f"{it['id']}.mp4"
             mp4_path = os.path.join(repo_dir, fn)
             if os.path.exists(mp4_path):
                 vid_checked += 1
-                changed, notes = optimize_upcoming_video(mp4_path, it, skip_rate_high=skip_high)
+                changed, notes = optimize_upcoming_video(mp4_path, it, skip_rate_high=skip_high, gemini_key=gemini_key)
                 if changed:
                     changes["video_updated_files"].append((fn, notes))
 
@@ -658,7 +768,8 @@ def maybe_optimize(
         except Exception:
             pass
 
-    analysis = analyze_performance(posts)
+    daily_peaks = fetch_online_follower_peaks(ig_token, acc.get("id"))
+    analysis = analyze_performance(posts, daily_slots=daily_peaks)
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     changes = apply_optimizations(
         queue_path=queue_path,
