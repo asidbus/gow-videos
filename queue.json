@@ -2198,14 +2198,14 @@
       "date_str": "03 Dec (Morning)",
       "title": "Part 45: POV: The Overlord Accepts A Delivery That Changes Everything 👑🔥",
       "video_file": "/root/gow/out/drifter_part45.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 45: POV: The Overlord Accepts A Delivery That Changes Everything 👑🔥\n\nSave this clip and watch till the end to find out why opening this package triggered an irreversible death sentence.\n\nFollow @citykahani for Part 46 tomorrow at 09:00 AM 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.773307",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-03T08:59:06.830651+05:30",
+      "instagram_media_id": "17935081353428480",
       "first_comment": "Open it immediately or burn the whole box?",
-      "first_comment_id": null,
+      "first_comment_id": "18474712834184219",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part45.mp4",
@@ -2225,7 +2225,11 @@
         "Story Time"
       ],
       "youtube_description": "Part 45: The Delivery 📦\nWhen your target saves you the trouble of hunting them down. Would you accept this delivery?\n\n🔔 Subscribe to @citykahani for Part 46!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
-      "optimizer_meta_version": 2
+      "optimizer_meta_version": 2,
+      "youtube_status": "failed",
+      "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
+      "facebook_status": "failed",
+      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AFOEExn4evfHYaZiso3jkYM'}}"
     },
     {
       "id": "series_drifter_1794014570_part46",
@@ -21037,12 +21041,5 @@
       "metadata_updated_count": 5,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "46985606119",
-    "acquired_at": "2026-12-03T04:01:15.120038+05:30",
-    "expires_at": "2026-12-03T09:04:59.120038+05:30",
-    "target_ep": 45,
-    "target_slot": "2026-12-03 09:00"
   }
 }
