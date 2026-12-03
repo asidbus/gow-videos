@@ -2290,14 +2290,14 @@
       "date_str": "03 Dec (Evening)",
       "title": "Part 47: The Interrogation 🤫",
       "video_file": "/root/gow/out/drifter_part47.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 47: The Interrogation 🤫\n\nWhen you finally catch the demon, but he has secrets left to spill. Would you spare him for the truth? Wait until the final 5 seconds... Save this reel! 🔖\n\nFollow @citykahani for Part 48 tomorrow at 10:30 AM IST 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.773428",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-03T21:29:09.999608+05:30",
+      "instagram_media_id": "18364995322222929",
       "first_comment": "Did you spot that twist before the reveal? YES or NO 👇",
-      "first_comment_id": null,
+      "first_comment_id": "17979552804172730",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part47.mp4",
@@ -2319,7 +2319,11 @@
       "youtube_description": "Part 47: The Interrogation 🤫\nWhen you finally catch the demon, but he has secrets left to spill. Would you spare him for the truth?\n\n🔔 Subscribe to @citykahani for Part 48!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 2,
       "optimizer_video_version": 3,
-      "banner_fixed": true
+      "banner_fixed": true,
+      "youtube_status": "failed",
+      "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
+      "facebook_status": "failed",
+      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AaIKetPfZ1O-_Vy8S8t21om'}}"
     },
     {
       "id": "series_drifter_1794014570_part48",
@@ -21053,12 +21057,5 @@
       "metadata_updated_count": 5,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "47092493322",
-    "acquired_at": "2026-12-03T16:37:33.464019+05:30",
-    "expires_at": "2026-12-03T21:34:59.464019+05:30",
-    "target_ep": 47,
-    "target_slot": "2026-12-03 21:30"
   }
 }
