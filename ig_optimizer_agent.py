@@ -34,7 +34,9 @@ import requests
 
 API_BASE = "https://graph.instagram.com/v21.0"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-OPTIMIZER_VERSION = 3
+OPTIMIZER_VERSION = 4
+OPTIMIZER_VIDEO_VERSION = 3
+POST_AUDIT_DELAY_HOURS = 4.0
 
 # Default peak IST windows validated against @citykahani online_followers + hourly reach:
 # - Morning 10:30 IST (online peak in 08:30-11:30 window; US evening + IN mid-morning + AU afternoon)
@@ -64,6 +66,18 @@ SAVE_HOOKS = [
     "Save this before Part {next_ep} drops! 🔖",
     "Bookmark this twist — you'll need it for Part {next_ep}. 🔖",
     "Wait until the final 5 seconds... Save this reel! 🔖",
+]
+
+SHARE_HOOKS = [
+    "Send this twist to a dark fantasy fan! 🔁",
+    "Share this before the next reveal drops tonight! 🔁",
+]
+
+POV_OPENERS = [
+    "POV: Nobody realized who just walked in —",
+    "Wait until the last 3 seconds:",
+    "POV: The exact moment the truth slipped out —",
+    "Nobody in that room survived this mistake:",
 ]
 
 POLL_TEMPLATES = [
@@ -249,15 +263,40 @@ def analyze_performance(posts: List[dict], daily_slots: Optional[List[Tuple[str,
                 "avg_watch_s": round(sum(p["avg_watch_s"] for p in sub) / len(sub), 1),
             }
 
-    # Score hashtag pools by historical performance (or default priors when unseen)
+    # Score hashtag pools by historical engagement-weighted median (views + saved*40 + shares*60)
     pool_scores = {}
     for pname, tag_str in FANTASY_TAG_POOLS.items():
         pool_tags = set(tag_str.lower().split())
         matched = [p for p in reels if len(set(p["tags"]) & pool_tags) >= 2]
         if matched:
-            pool_scores[pname] = round(median([p["views"] for p in matched]), 1)
+            pool_scores[pname] = round(
+                median([p["views"] + p["saved"] * 40 + p["shares"] * 60 for p in matched]), 1
+            )
         else:
-            pool_scores[pname] = 100.0  # neutral exploration prior
+            pool_scores[pname] = 350.0  # exploration bonus for untested pools
+
+    latest_post = reels[0] if reels else None
+    lp_age_h = None
+    if latest_post and len(latest_post.get("timestamp", "")) >= 19:
+        try:
+            l_dt = datetime.datetime.strptime(latest_post["timestamp"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+            lp_age_h = round((datetime.datetime.now(datetime.timezone.utc) - l_dt).total_seconds() / 3600.0, 2)
+        except Exception:
+            pass
+
+    lp_skip = (latest_post or {}).get("skip_rate")
+    lp_reach = (latest_post or {}).get("reach", 0)
+    lp_views = (latest_post or {}).get("views", 0)
+    diagnosis = []
+    if latest_post:
+        if lp_reach < 150 or lp_views < 250:
+            diagnosis.append("low_reach")
+        if lp_skip is not None and lp_skip > 30.0:
+            diagnosis.append("high_skip")
+        if (latest_post.get("saved") or 0) < 2:
+            diagnosis.append("low_saves")
+        if (latest_post.get("shares") or 0) == 0:
+            diagnosis.append("low_shares")
 
     recent_3_views = round(sum(p["views"] for p in recent_3) / max(1, len(recent_3)), 1)
     recent_3_reach = round(sum(p["reach"] for p in recent_3) / max(1, len(recent_3)), 1)
@@ -271,7 +310,9 @@ def analyze_performance(posts: List[dict], daily_slots: Optional[List[Tuple[str,
 
     return {
         "total_reels_analyzed": len(reels),
-        "latest_post": reels[0] if reels else None,
+        "latest_post": latest_post,
+        "latest_post_age_h": lp_age_h,
+        "latest_diagnosis": diagnosis,
         "recent_3_avg": {
             "views": recent_3_views,
             "reach": recent_3_reach,
@@ -362,7 +403,7 @@ def optimize_upcoming_video(mp4_path: str, item: dict, skip_rate_high: bool, gem
     """
     if not shutil.which("ffmpeg") or not os.path.exists(mp4_path):
         return False, []
-    if item.get("optimizer_video_version", 0) >= OPTIMIZER_VERSION:
+    if item.get("optimizer_video_version", 0) >= OPTIMIZER_VIDEO_VERSION:
         return False, []
 
     info = probe_video(mp4_path)
@@ -398,7 +439,7 @@ def optimize_upcoming_video(mp4_path: str, item: dict, skip_rate_high: bool, gem
         notes.append("solid 2-line curiosity banner")
 
     if not (needs_audio_fix or needs_banner_fix or needs_motion_hook or lead_sil > 0.35 or trim_tail):
-        item["optimizer_video_version"] = OPTIMIZER_VERSION
+        item["optimizer_video_version"] = OPTIMIZER_VIDEO_VERSION
         return False, []
 
     tmp_out = f"{mp4_path}.opt_tmp.mp4"
@@ -454,7 +495,7 @@ def optimize_upcoming_video(mp4_path: str, item: dict, skip_rate_high: bool, gem
             res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=300)
             if res.returncode == 0 and os.path.exists(tmp_out) and os.path.getsize(tmp_out) > 200_000:
                 shutil.move(tmp_out, mp4_path)
-                item["optimizer_video_version"] = OPTIMIZER_VERSION
+                item["optimizer_video_version"] = OPTIMIZER_VIDEO_VERSION
                 if needs_banner_fix:
                     item["banner_fixed"] = True
                 return True, notes
@@ -588,14 +629,23 @@ def apply_optimizations(
 
     upcoming.sort(key=lambda x: (x.get("scheduled_for", ""), x.get("ep_num", 0)))
 
-    # 2. Metadata & Tag Bandit Optimization on next 6 upcoming items
+    # 2. Metadata, Hook & Tag Bandit Optimization on next 6 upcoming items
+    latest_post = analysis.get("latest_post") or {}
+    latest_id = latest_post.get("id")
+    diag = set(analysis.get("latest_diagnosis") or [])
+    low_reach = ("low_reach" in diag) or (analysis["recent_3_avg"]["reach"] < 150)
+    skip_high = ("high_skip" in diag) or (analysis["recent_3_avg"]["skip_rate"] > 30.0)
+    low_saves = ("low_saves" in diag) or (latest_post.get("saved", 0) < 2)
+    low_shares = ("low_shares" in diag) or (latest_post.get("shares", 0) == 0)
+
     target_items = upcoming[:6]
     to_gemini = [it for it in target_items if it.get("optimizer_meta_version", 0) < OPTIMIZER_VERSION]
     gem_rewrites = rewrite_with_gemini(to_gemini[:3], analysis, gemini_key) if gemini_key else {}
 
     ranked_pool_names = [p[0] for p in analysis["ranked_tag_pools"]] or list(FANTASY_TAG_POOLS.keys())
-    skip_high = analysis["recent_3_avg"]["skip_rate"] > 30.0
-    low_saves = (analysis["latest_post"] or {}).get("saved", 0) < 3
+    # If latest audited post had low reach on top pool, rotate exploration offset across upcoming posts
+    lp_tags = set(latest_post.get("tags") or [])
+    pool_offset = 1 if ("low_reach" in diag and len(ranked_pool_names) > 1 and (set(FANTASY_TAG_POOLS[ranked_pool_names[0]].split()) & lp_tags)) else 0
 
     def fmt_12h(hhmm: str) -> str:
         t = datetime.datetime.strptime(hhmm, "%H:%M")
@@ -626,9 +676,14 @@ def apply_optimizations(
         else:
             appt = "soon 🔔"
 
-        # Apply Gemini rewrite if available
+        # Apply Gemini rewrite or empirical POV open-loop sharpening if 4h reach/skip is weak
         gr = gem_rewrites.get(it["id"], {})
         new_title = gr.get("title") or it.get("title", "")
+        if not gr.get("title") and (low_reach or skip_high):
+            bare = re.sub(r"^Part\s+\d+\s*:\s*", "", new_title, flags=re.I).strip()
+            if bare and len(bare.split()) <= 5 and "pov:" not in bare.lower() and "wait " not in bare.lower():
+                opener = POV_OPENERS[(ep + pool_offset) % len(POV_OPENERS)]
+                new_title = f"Part {ep}: {opener} {bare}"
         if new_title and not re.match(r"^Part\s+\d+:", new_title, re.I):
             new_title = f"Part {ep}: {new_title}"
 
@@ -640,13 +695,16 @@ def apply_optimizations(
         ]
         body = gr.get("body") or (" ".join(body_lines).strip() if body_lines else "Every secret in this room has a deadly price.")
 
-        # Add save CTA if saves are low and not already present
+        # Add save / share triggers driven by 4h audit signals
         if low_saves and "save" not in body.lower() and "bookmark" not in body.lower():
             save_line = SAVE_HOOKS[ep % len(SAVE_HOOKS)].format(next_ep=ep + 1)
             body = f"{body}\n{save_line}"
+        if low_shares and "send this" not in body.lower() and "share this" not in body.lower():
+            body = f"{body}\n{SHARE_HOOKS[ep % len(SHARE_HOOKS)]}"
 
-        # 80% exploit top 2 pools, 20% explore remaining fantasy pools
-        pool_name = ranked_pool_names[idx % min(2, len(ranked_pool_names))] if idx % 5 != 4 else ranked_pool_names[idx % len(ranked_pool_names)]
+        # Bandit tag selection (shifted by pool_offset when 4h reach was low on previous top pool)
+        n_pools = len(ranked_pool_names)
+        pool_name = ranked_pool_names[(idx + pool_offset) % min(2, n_pools)] if idx % 4 != 3 else ranked_pool_names[(idx + pool_offset) % n_pools]
         tag_line = FANTASY_TAG_POOLS[pool_name]
 
         new_caption = (
@@ -656,25 +714,38 @@ def apply_optimizations(
             f"{tag_line}"
         )
 
-        # Upgrade generic or spammy first_comment
+        # Upgrade generic or weak first_comment poll
         fc = gr.get("poll") or it.get("first_comment") or ""
-        if not fc or "rate" in fc.lower() or "pinning" in fc.lower() or len(fc) < 12:
-            fc = POLL_TEMPLATES[ep % len(POLL_TEMPLATES)]
+        if not fc or "rate" in fc.lower() or "pinning" in fc.lower() or len(fc) < 12 or (low_reach and idx < 2 and it.get("last_tuned_for_media_id") != latest_id):
+            fc = POLL_TEMPLATES[(ep + pool_offset) % len(POLL_TEMPLATES)]
 
-        if it.get("title") != new_title or it.get("caption") != new_caption or it.get("first_comment") != fc:
+        if (
+            it.get("title") != new_title
+            or it.get("caption") != new_caption
+            or it.get("first_comment") != fc
+            or it.get("optimizer_meta_version", 0) < OPTIMIZER_VERSION
+        ):
             it["title"] = new_title
             it["caption"] = new_caption
             it["first_comment"] = fc
             it["optimizer_meta_version"] = OPTIMIZER_VERSION
+            if latest_id:
+                it["last_tuned_for_media_id"] = latest_id
             changes["metadata_updated_ids"].append(it["id"])
 
-    # 3. Video-level optimization on next 3 upcoming MP4s
+    # 3. Video-level optimization on next 2 upcoming MP4s (skip anything due within 15 mins to avoid publish race)
     repo_dir = os.path.dirname(os.path.abspath(queue_path))
-    if optimize_videos and not dry_run:
+    if optimize_videos and not dry_run and (skip_high or low_reach):
         vid_checked = 0
         for it in upcoming:
-            if vid_checked >= 3:
+            if vid_checked >= 2:
                 break
+            try:
+                it_dt = datetime.datetime.strptime(it.get("scheduled_for", ""), "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+                if (it_dt - now_ist).total_seconds() < 900:
+                    continue
+            except Exception:
+                pass
             fn = it.get("video_filename") or f"{it['id']}.mp4"
             mp4_path = os.path.join(repo_dir, fn)
             if os.path.exists(mp4_path):
@@ -683,10 +754,19 @@ def apply_optimizations(
                 if changed:
                     changes["video_updated_files"].append((fn, notes))
 
+    prev_state = q_data.get("optimizer_state") or {}
+    audited_ids = list(prev_state.get("audited_media_ids") or [])
+    if latest_id and latest_id not in audited_ids:
+        audited_ids.append(latest_id)
+    audited_ids = audited_ids[-30:]
+
     q_data["optimizer_state"] = {
         "last_run_at": now_ist.isoformat(),
         "version": OPTIMIZER_VERSION,
-        "latest_media_id": (analysis.get("latest_post") or {}).get("id"),
+        "latest_media_id": latest_id,
+        "last_audited_media_id": latest_id,
+        "audited_media_ids": audited_ids,
+        "latest_diagnosis": sorted(diag),
         "recent_3_avg": analysis["recent_3_avg"],
         "recommended_slot": changes["recommended_slot"],
         "winning_tag_pool": changes["winning_tag_pool"],
@@ -698,6 +778,17 @@ def apply_optimizations(
     }
 
     if not dry_run:
+        # Preserve any concurrent CloudBridge lease written while optimization ran
+        if os.path.exists(queue_path):
+            try:
+                with open(queue_path, "r", encoding="utf-8") as f_cur:
+                    disk_q = json.load(f_cur)
+                if "cloud_bridge_lease" in disk_q:
+                    q_data["cloud_bridge_lease"] = disk_q["cloud_bridge_lease"]
+                if "last_relay_handoff" in disk_q:
+                    q_data["last_relay_handoff"] = disk_q["last_relay_handoff"]
+            except Exception:
+                pass
         with open(queue_path, "w", encoding="utf-8") as f:
             json.dump(q_data, f, indent=2, ensure_ascii=False)
 
@@ -707,18 +798,21 @@ def apply_optimizations(
 def format_telegram_summary(acc: dict, analysis: dict, changes: dict) -> str:
     lp = analysis.get("latest_post") or {}
     r3 = analysis["recent_3_avg"]
-    vid_lines = ", ".join(f"{fn} ({'; '.join(n)})" for fn, n in changes["video_updated_files"]) or "None needed"
+    age_h = analysis.get("latest_post_age_h")
+    age_str = f"{age_h:.1f}h" if age_h is not None else ">=4h"
+    diag_str = ", ".join(analysis.get("latest_diagnosis") or []) or "healthy"
+    vid_lines = ", ".join(f"{fn} ({'; '.join(n)})" for fn, n in changes["video_updated_files"]) or "Already optimized / none needed"
     return (
-        f"🤖 <b>GitHub IG Optimizer Report</b>\n"
+        f"🤖 <b>GitHub 4-Hour IG Optimizer Report</b>\n"
         f"👤 @{html.escape(acc.get('username', 'citykahani'))} | 👥 Followers: <b>{acc.get('followers_count', 0)}</b>\n\n"
-        f"📊 <b>Latest Reel:</b> {html.escape((lp.get('title') or 'n/a')[:45])}\n"
+        f"📊 <b>Post Audit (+{age_str}):</b> {html.escape((lp.get('title') or 'n/a')[:45])}\n"
         f"• <b>{lp.get('views', 0)}</b> views | <b>{lp.get('reach', 0)}</b> reach | "
-        f"❤️ {lp.get('likes', 0)} | 🔖 {lp.get('saved', 0)} | ⏭ {lp.get('skip_rate', 'n/a')}% skip | ⏱ {lp.get('avg_watch_s', 0)}s\n"
-        f"• Last 3 Avg: <b>{r3['views']}</b> views | ⏭ <b>{r3['skip_rate']}%</b> skip | ⏱ <b>{r3['avg_watch_s']}s</b>\n\n"
-        f"⚙️ <b>Actions Taken on Upcoming Queue:</b>\n"
-        f"• Slot: <b>{changes['recommended_slot'].upper()}</b> ({changes['slot_shifted_count']} shifted) — {html.escape(changes['slot_reason'])}\n"
+        f"❤️ {lp.get('likes', 0)} | 🔖 {lp.get('saved', 0)} | 🔁 {lp.get('shares', 0)} | ⏭ {lp.get('skip_rate', 'n/a')}% skip | ⏱ {lp.get('avg_watch_s', 0)}s\n"
+        f"• Diagnosis: <code>{html.escape(diag_str)}</code> | Last 3 Avg: <b>{r3['views']}</b> views | ⏭ <b>{r3['skip_rate']}%</b> skip\n\n"
+        f"⚙️ <b>Changes Applied to Upcoming Posts:</b>\n"
+        f"• Schedule: <b>{html.escape(changes['recommended_slot'])}</b> ({changes['slot_shifted_count']} shifted)\n"
         f"• Winning Tag Pool: <code>{changes['winning_tag_pool']}</code>\n"
-        f"• Metadata Tuned: <b>{len(changes['metadata_updated_ids'])}</b> upcoming posts\n"
+        f"• Metadata/Hooks Tuned: <b>{len(changes['metadata_updated_ids'])}</b> upcoming posts\n"
         f"• Videos Optimized: {html.escape(vid_lines)}"
     )
 
@@ -732,25 +826,19 @@ def maybe_optimize(
     dry_run: bool = False,
 ) -> Optional[dict]:
     """
-    Entry point called by publish_reels.py (or standalone GitHub Actions workflow).
-    Runs at most once every 16 hours, and only once the latest published Reel is >= 8h old.
+    Entry point called every 15m by publish_reels.py on GitHub Actions.
+    Checks each published Reel once it reaches >= 4.0 hours post-publish,
+    diagnoses reach/skip/saves/shares, and tunes upcoming posts to boost reach.
     """
     if not os.path.exists(queue_path):
         return None
     with open(queue_path, "r", encoding="utf-8") as f:
         q_data = json.load(f)
 
-    now_ist = datetime.datetime.now(IST)
     state = q_data.get("optimizer_state", {})
-    last_run_str = state.get("last_run_at")
-    if not force and last_run_str:
-        try:
-            last_dt = datetime.datetime.fromisoformat(last_run_str)
-            if (now_ist - last_dt).total_seconds() < 16 * 3600:
-                log(f"Skipping optimization (cooldown active; last run {last_run_str})")
-                return None
-        except Exception:
-            pass
+    audited_ids = set(state.get("audited_media_ids") or [])
+    if state.get("last_audited_media_id"):
+        audited_ids.add(state["last_audited_media_id"])
 
     acc_cfg = accounts.get("citykahani", {})
     ig_token = acc_cfg.get("ig_token") or os.environ.get("IG_TOKEN", "")
@@ -762,14 +850,19 @@ def maybe_optimize(
     if not posts:
         return None
 
-    # Wait until latest post has at least 8h of insights unless forced
-    latest_ts = posts[0].get("timestamp", "")
+    latest_post = posts[0]
+    latest_id = latest_post.get("id")
+    if not force and latest_id and latest_id in audited_ids:
+        return None
+
+    # Wait until latest published Reel has accumulated 4.0 hours of performance data
+    latest_ts = latest_post.get("timestamp", "")
     if not force and len(latest_ts) >= 19:
         try:
             l_dt = datetime.datetime.strptime(latest_ts[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc)
             age_h = (datetime.datetime.now(datetime.timezone.utc) - l_dt).total_seconds() / 3600.0
-            if age_h < 8.0:
-                log(f"Latest Reel is only {age_h:.1f}h old (<8h). Waiting for insights before optimizing.")
+            if age_h < POST_AUDIT_DELAY_HOURS:
+                log(f"Latest Reel (id={latest_id}) is {age_h:.2f}h old (<{POST_AUDIT_DELAY_HOURS:.0f}h). Waiting for 4h insights.")
                 return None
         except Exception:
             pass

@@ -412,12 +412,20 @@ def git_commit_and_push(filepath: str, commit_message: str, trigger_ci: bool = F
         final_msg = commit_message if trigger_ci else f"{commit_message} [skip ci]"
         subprocess.run(["git", "commit", "-m", final_msg], check=True)
 
+        remote_url = f"https://{gh_user}:{token}@github.com/{repo}.git" if token else "origin"
         if token:
             subprocess.run(["git", "config", "--local", "--unset-all", "http.https://github.com/.extraheader"], capture_output=True)
-            remote_url = f"https://{gh_user}:{token}@github.com/{repo}.git"
-            subprocess.run(["git", "push", remote_url, "main"], check=True)
-        else:
-            subprocess.run(["git", "push", "origin", "main"], check=True)
+
+        for attempt in range(2):
+            subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
+            push_res = subprocess.run(
+                ["git", "-c", "http.postBuffer=524288000", "push", remote_url, "main"],
+                capture_output=True, text=True, timeout=180,
+            )
+            if push_res.returncode == 0:
+                break
+            if attempt == 1:
+                raise RuntimeError(push_res.stderr or push_res.stdout or "git push failed")
 
         log(f"Git push success: '{final_msg}' (trigger_ci={trigger_ci})")
     except Exception as e:
@@ -849,11 +857,8 @@ def main():
         log(f"Error reading queue: {e}")
         sys.exit(0)
 
-    if check_active_lease(queue_data):
-        log("Exiting cleanly: Another runner is already bridging this slot.")
-        sys.exit(0)
-
-    # Autonomous IG Performance Optimizer (runs at most once per 16h when latest reel is >=8h old)
+    # Run 4-hour post-publish IG Performance Optimizer BEFORE checking bridge lease,
+    # so */15 cron runners still audit each post at +4h while another runner sleeps bridging the next slot.
     try:
         import ig_optimizer_agent
         opt_res = ig_optimizer_agent.maybe_optimize(
@@ -867,6 +872,10 @@ def main():
                 queue_data = json.load(f_opt)
     except Exception as opt_err:
         log(f"⚠️ IG Optimizer warning (non-fatal): {opt_err}")
+
+    if check_active_lease(queue_data):
+        log("Exiting cleanly: Another runner is already bridging this slot.")
+        sys.exit(0)
 
     now_ist = datetime.datetime.now(IST)
     now_str = now_ist.strftime("%Y-%m-%d %H:%M")
@@ -905,7 +914,8 @@ def main():
             curr_ist = datetime.datetime.now(IST)
             rem = (target_dt - curr_ist).total_seconds()
             if rem <= 55:
-                log(f"⚡ [CloudBridge Direct] T-{rem:.1f}s remaining! Initiating pre-flight media container encoding on Instagram & YouTube...")
+                log(f"⚡ [CloudBridge Direct] T-{rem:.1f}s remaining! Syncing latest repo optimizations before container encoding...")
+                subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
                 break
 
             time.sleep(min(30, max(5, int(rem - 50))))
