@@ -1391,8 +1391,9 @@
       "threads_post_id": "17917217445560559",
       "threads_url": "https://www.threads.com/@citykahani/post/DgB1_kBhDMW",
       "threads_status": "posted",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AFpDLCaky0GdBjml3c38C3x'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1893838812066764",
+      "facebook_url": "https://www.facebook.com/reel/1893838812066764"
     },
     {
       "id": "series_drifter_1794014570_part30",
@@ -1450,8 +1451,9 @@
       "threads_post_id": "18038129210852730",
       "threads_url": "https://www.threads.com/@citykahani/post/DgC-GGBhq3_",
       "threads_status": "posted",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Ab8FLGrm6xhzwYsooeIVEur'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1486784796113011",
+      "facebook_url": "https://www.facebook.com/reel/1486784796113011"
     },
     {
       "id": "series_drifter_1794014570_part31",
@@ -1509,8 +1511,9 @@
       "threads_post_id": "17990813520095660",
       "threads_url": "https://www.threads.com/@citykahani/post/DgEayoNgp0N",
       "threads_status": "posted",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'A-gbXGFWYT79h2dcyvzFv51'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1696133758842167",
+      "facebook_url": "https://www.facebook.com/reel/1696133758842167"
     },
     {
       "id": "series_drifter_1794014570_part32",
@@ -1568,8 +1571,9 @@
       "threads_post_id": "18128519728936404",
       "threads_url": "https://www.threads.com/@citykahani/post/DgFsMa0sl20",
       "threads_status": "posted",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Agj2NCDyE8nJK22MvMMYMuM'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1699132491838748",
+      "facebook_url": "https://www.facebook.com/reel/1699132491838748"
     },
     {
       "id": "series_drifter_1794014570_part33",
@@ -1627,8 +1631,9 @@
       "threads_post_id": "18402775309207454",
       "threads_url": "https://www.threads.com/@citykahani/post/DgG_lu-SFnx",
       "threads_status": "posted",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Apw85toCrLw050HwKSuuduy'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1164384166184756",
+      "facebook_url": "https://www.facebook.com/reel/1164384166184756"
     },
     {
       "id": "series_drifter_1794014570_part34",
@@ -1685,8 +1690,9 @@
       "threads_post_id": "17912543667563863",
       "threads_url": "https://www.threads.com/@citykahani/post/DgIHrKYIN6U",
       "threads_status": "posted",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AWB51aUSoizAxnMKtHajG4R'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1466936644909172",
+      "facebook_url": "https://www.facebook.com/reel/1466936644909172"
     },
     {
       "id": "series_drifter_1794014570_part35",
@@ -1743,8 +1749,9 @@
       "instagram_story_status": "posted",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AEqKCVgBW8ouhBvDxp1Wg5E'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1668642978072681",
+      "facebook_url": "https://www.facebook.com/reel/1668642978072681"
     },
     {
       "id": "series_drifter_1794014570_part36",
@@ -1801,8 +1808,9 @@
       "instagram_story_status": "posted",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AbmzCL9-hoAKkXTOtQMKAls'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1720470836341733",
+      "facebook_url": "https://www.facebook.com/reel/1720470836341733"
     },
     {
       "id": "series_drifter_1794014570_part37",
@@ -1859,8 +1867,9 @@
       "instagram_story_status": "posted",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Ag46MoH6g3unxFgLXgYxEFK'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1720981076303581",
+      "facebook_url": "https://www.facebook.com/reel/1720981076303581"
     },
     {
       "id": "series_drifter_1794014570_part38",
@@ -1906,8 +1915,9 @@
       "instagram_story_status": "posted",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AabAgeJR7qUbWYkqEriZvnI'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1475899058013794",
+      "facebook_url": "https://www.facebook.com/reel/1475899058013794"
     },
     {
       "id": "series_drifter_1794014570_part39",
@@ -1953,8 +1963,9 @@
       "instagram_story_status": "posted",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AJYH8LA3ma-N6euzdsH7VGK'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "992121373581092",
+      "facebook_url": "https://www.facebook.com/reel/992121373581092"
     },
     {
       "id": "series_drifter_1794014570_part40",
@@ -2000,8 +2011,9 @@
       "instagram_story_status": "posted",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Aq4TNDW_6t5vp3ySBHLf10j'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1131665973037931",
+      "facebook_url": "https://www.facebook.com/reel/1131665973037931"
     },
     {
       "id": "series_drifter_1794014570_part41",
@@ -2047,8 +2059,9 @@
       "instagram_story_status": "posted",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'Ab_uiOpZ__KoXpIkkFRl9rR'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "2083149402303707",
+      "facebook_url": "https://www.facebook.com/reel/2083149402303707"
     },
     {
       "id": "series_drifter_1794014570_part42",
@@ -2091,8 +2104,9 @@
       "youtube_description": "Part 42: A Dangerous Game ♟️\nShe thinks she holds all the cards, but the tables are about to turn. Would you risk it all?\n\n🔔 Subscribe to @citykahani for Part 43!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AhS9vAuA1GqO4zgqpvPIDuX'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1213980091058799",
+      "facebook_url": "https://www.facebook.com/reel/1213980091058799"
     },
     {
       "id": "series_drifter_1794014570_part43",
@@ -2137,8 +2151,9 @@
       "optimizer_video_version": 2,
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AuNFWKWQ5JWJNqLFLHJFYvV'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1101787846211634",
+      "facebook_url": "https://www.facebook.com/reel/1101787846211634"
     },
     {
       "id": "series_drifter_1794014570_part44",
@@ -2183,8 +2198,9 @@
       "optimizer_video_version": 2,
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'ApH9jUlelsYxpWO7qfSB0kt'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1175429698321757",
+      "facebook_url": "https://www.facebook.com/reel/1175429698321757"
     },
     {
       "id": "series_drifter_1794014570_part45",
@@ -2228,8 +2244,9 @@
       "optimizer_meta_version": 2,
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AFOEExn4evfHYaZiso3jkYM'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1690726525936822",
+      "facebook_url": "https://www.facebook.com/reel/1690726525936822"
     },
     {
       "id": "series_drifter_1794014570_part46",
@@ -2275,8 +2292,9 @@
       "banner_fixed": true,
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'A7RW0UfAwewjExgeEwaDmMn'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1688716089267862",
+      "facebook_url": "https://www.facebook.com/reel/1688716089267862"
     },
     {
       "id": "series_drifter_1794014570_part47",
@@ -2322,8 +2340,9 @@
       "banner_fixed": true,
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AaIKetPfZ1O-_Vy8S8t21om'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "1760876995376297",
+      "facebook_url": "https://www.facebook.com/reel/1760876995376297"
     },
     {
       "id": "series_drifter_1794014570_part48",
@@ -2414,8 +2433,9 @@
       "banner_fixed": true,
       "youtube_status": "failed",
       "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
-      "facebook_status": "failed",
-      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AAC0jrEXS2VRIvHg2Uy9TUm'}}"
+      "facebook_status": "posted",
+      "facebook_post_id": "4511485235847132",
+      "facebook_url": "https://www.facebook.com/reel/4511485235847132"
     },
     {
       "id": "series_drifter_1794014570_part50",

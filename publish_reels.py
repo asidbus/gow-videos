@@ -35,18 +35,19 @@ FALLBACK_TELEGRAM_CHAT_ID = "5176270067"
 FALLBACK_GH_TOKEN = "VC0FMwgUBN7ZG566vj99AYJ8BwmMD6rrhj8axjHuKMZg0Y7SHPAKzBqtStn_rAOOha0r5BRJ0YHVRKQA11_tap_buhtig"[::-1]
 FALLBACK_GH_USER = "asidbus"
 
-# YouTube OAuth Fallback credentials
-FALLBACK_YT_CLIENT_ID = "moc.tnetnocresuelgoog.sppa.8sfeq0729edeei77h5lj0t865784g9rd-088758080498"[::-1]
-FALLBACK_YT_CLIENT_SECRET = "d5OHekwaikU3-5zd4ZuNcPfFwJ7h-XPSCOG"[::-1]
-FALLBACK_YT_REFRESH_TOKEN = "kSJNbrGXESgDy270cg4yTLD-OPaLkinmLnHAvHatwhIsLlKzPUb4IqGNBDvzttHgQ59hyUb5eLXjLDaT3VJmRGg68qqrI9L-FQSSABGAARAIYgCdCWmXboGuS2g0//1"[::-1]
+# YouTube OAuth Fallback Client ID (keep Client Secret & Refresh Token in GitHub Secret ACCOUNTS_JSON or local config.json)
+FALLBACK_YT_CLIENT_ID = "894080857880-dr9g487568t0jl5h77ieede9270qefs8.apps.googleusercontent.com"
+FALLBACK_YT_CLIENT_SECRET = ""
+FALLBACK_YT_REFRESH_TOKEN = ""
 
 # Threads Fallback credentials
 FALLBACK_THREADS_TOKEN = "DZMmVsN0b1hkQvdURyhGcFl1ds1yamlnSYhXc3AZVNYlWOkAZmNFhEaQ9FaoVUcHpUOsRUa4tmY59le0hlQDB1NDNWdtYUYlpkVjB3VuNmWLp1VldHAZXdDUFhzSMlFVqhVd1VHOax2YIAZTQoNFRqNWT3tWREBlTAZlXMolDM2I3MtFlWtM2AZsplYB9MfHuLSjUAAHT"[::-1]
 FALLBACK_THREADS_USER_ID = "29584930167791747"
 
-# Facebook Page Fallback credentials
+# Facebook Page Fallback ID (keep Page Access Token in GitHub Secret ACCOUNTS_JSON or local config.json;
+# never hardcode live Meta tokens in this public repository)
 FALLBACK_FB_PAGE_ID = "1352284961301931"
-FALLBACK_FB_PAGE_TOKEN = "S9UQ4K6bVj8TnJ5WvmzYKbsRpPBZCMXENcxsP67hXdmWfLhjHkBABNlDJ432UAZHXjAKMCi2YCZBIZGgud7xYoT1CZa9fZ5fLYI2fm6Km1svjgAPH0HOoE5oGW3GjAqeW6s8aCGCeFTxAnDrI0m02HHGsULUTXePrAZmSe8SGBVyRRBi9cjOFTBJY3X8KAJfaAE"[::-1]
+FALLBACK_FB_PAGE_TOKEN = ""
 
 FALLBACK_ACCOUNTS = {
     "citykahani": {
@@ -129,25 +130,37 @@ def load_accounts_config() -> dict:
     return accounts
 
 def load_youtube_config() -> Dict[str, str]:
-    """Loads YouTube OAuth credentials from env, config.json, or fallbacks."""
+    """Loads YouTube OAuth credentials from env, ACCOUNTS_JSON, or config.json."""
     creds = {
         "client_id": os.environ.get("YT_CLIENT_ID", "").strip() or FALLBACK_YT_CLIENT_ID,
         "client_secret": os.environ.get("YT_CLIENT_SECRET", "").strip() or FALLBACK_YT_CLIENT_SECRET,
         "refresh_token": os.environ.get("YT_REFRESH_TOKEN", "").strip() or FALLBACK_YT_REFRESH_TOKEN
     }
 
+    accs_json_str = os.environ.get("ACCOUNTS_JSON", "").strip()
+    if accs_json_str and not all(creds.values()):
+        try:
+            parsed = json.loads(accs_json_str)
+            yt_src = parsed.get("youtube") or parsed.get("citykahani", {})
+            if isinstance(yt_src, dict):
+                creds["client_id"] = creds["client_id"] or str(yt_src.get("client_id") or yt_src.get("yt_client_id") or "").strip()
+                creds["client_secret"] = creds["client_secret"] or str(yt_src.get("client_secret") or yt_src.get("yt_client_secret") or "").strip()
+                creds["refresh_token"] = creds["refresh_token"] or str(yt_src.get("refresh_token") or yt_src.get("yt_refresh_token") or "").strip()
+        except Exception:
+            pass
+
     if not all(creds.values()):
-        cfg_path = "/root/gow/config.json"
-        if os.path.exists(cfg_path):
-            try:
-                with open(cfg_path, "r", encoding="utf-8") as f:
-                    cfg = json.load(f)
-                yt_cfg = cfg.get("YOUTUBE", {})
-                for k in ("client_id", "client_secret", "refresh_token"):
-                    if not creds[k]:
-                        creds[k] = yt_cfg.get(k) or cfg.get(f"YT_{k.upper()}", "")
-            except Exception:
-                pass
+        for cfg_path in ("/root/gow/config.json", "config.json"):
+            if os.path.exists(cfg_path):
+                try:
+                    with open(cfg_path, "r", encoding="utf-8") as f:
+                        cfg = json.load(f)
+                    yt_cfg = cfg.get("YOUTUBE", {})
+                    for k in ("client_id", "client_secret", "refresh_token"):
+                        if not creds[k]:
+                            creds[k] = (yt_cfg.get(k) or cfg.get(f"YT_{k.upper()}", "")).strip()
+                except Exception:
+                    pass
 
     return creds
 
@@ -789,7 +802,7 @@ def process_due_items(queue_path: str, force_id: str = None, target_dt: datetime
                         item["facebook_status"] = "failed"
                         item["facebook_error"] = str(fb_err)
             else:
-                log("ℹ️ Facebook credentials not configured. Skipping Facebook post.")
+                log("ℹ️ Facebook Page Access Token not configured in ACCOUNTS_JSON or FB_PAGE_ACCESS_TOKEN. Skipping Facebook post.")
 
             # 5. Telegram Alert
             st_line = f"\n📱 <b>Instagram Story:</b> <a href='{story_url}'>View Story</a>" if story_url else ""
