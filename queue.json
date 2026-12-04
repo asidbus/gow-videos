@@ -2337,14 +2337,14 @@
       "date_str": "04 Dec (Morning)",
       "title": "Part 48: Left Behind 😱",
       "video_file": "/root/gow/out/drifter_part48.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 48: Left Behind 😱\n\nBeing left alone in a deserted place is terrifying enough, but what he stopped for changes everything. Save this before Part 49 drops! 🔖\n\nFollow @citykahani for Part 49 today at 04:00 PM IST 🔔\n\n#supernaturaldrama #hiddenpower #royalblood #dramashorts #storytime",
       "created_at": "2026-11-10T10:56:19.773477",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-04T10:29:07.275486+05:30",
+      "instagram_media_id": "18130532830920341",
       "first_comment": "Would you wait for someone or leave immediately?",
-      "first_comment_id": null,
+      "first_comment_id": "17870061345677551",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part48.mp4",
@@ -2364,7 +2364,11 @@
         "Story Time"
       ],
       "youtube_description": "Part 48: Left Behind 😱\nBeing left alone in a deserted place is terrifying enough, but what he stopped for changes everything.\n\n🔔 Subscribe to @citykahani for Part 49!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
-      "optimizer_meta_version": 2
+      "optimizer_meta_version": 2,
+      "youtube_status": "failed",
+      "youtube_error": "Failed to refresh YouTube access token: {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}",
+      "facebook_status": "failed",
+      "facebook_error": "Facebook Reels Phase 1 (init) failed: {'error': {'message': 'Malformed access token', 'type': 'OAuthException', 'code': 190, 'fbtrace_id': 'AgPE7uYRfOQgoYcmdNYNeKS'}}"
     },
     {
       "id": "series_drifter_1794014570_part49",
@@ -21057,12 +21061,5 @@
       "metadata_updated_count": 5,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "47232415109",
-    "acquired_at": "2026-12-04T05:31:45.808844+05:30",
-    "expires_at": "2026-12-04T10:34:59.808844+05:30",
-    "target_ep": 48,
-    "target_slot": "2026-12-04 10:30"
   }
 }
