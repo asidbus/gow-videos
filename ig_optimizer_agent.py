@@ -104,15 +104,21 @@ def fetch_account_and_reels(token: str, limit: int = 45) -> Tuple[dict, List[dic
         if p.get("media_product_type") not in (None, "REELS"):
             continue
         pid = p["id"]
-        ins = requests.get(
-            f"{API_BASE}/{pid}/insights",
-            params={
-                "metric": "views,reach,saved,shares,reels_skip_rate,ig_reels_avg_watch_time,total_interactions",
-                "access_token": token,
-            },
-            timeout=15,
-        ).json()
-        im = {x["name"]: x["values"][0]["value"] for x in ins.get("data", [])}
+        ins = {}
+        for _ in range(2):
+            try:
+                ins = requests.get(
+                    f"{API_BASE}/{pid}/insights",
+                    params={
+                        "metric": "views,reach,saved,shares,reels_skip_rate,ig_reels_avg_watch_time,total_interactions",
+                        "access_token": token,
+                    },
+                    timeout=15,
+                ).json()
+                break
+            except Exception:
+                continue
+        im = {x["name"]: x["values"][0]["value"] for x in ins.get("data", []) if x.get("values")}
         cap = p.get("caption") or ""
         first_line = cap.splitlines()[0] if cap else ""
         m = re.search(r"\bPart\s+(\d+)\b", first_line, re.I)
@@ -682,7 +688,7 @@ def apply_optimizations(
         "version": OPTIMIZER_VERSION,
         "latest_media_id": (analysis.get("latest_post") or {}).get("id"),
         "recent_3_avg": analysis["recent_3_avg"],
-        "recommended_slot": rec_slot,
+        "recommended_slot": changes["recommended_slot"],
         "winning_tag_pool": changes["winning_tag_pool"],
         "last_changes": {
             "slot_shifted_count": changes["slot_shifted_count"],
