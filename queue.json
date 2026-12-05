@@ -2538,14 +2538,14 @@
       "date_str": "05 Dec (Afternoon)",
       "title": "Part 52: Wait until the last 3 seconds: Uncovering Secrets 🕵️‍♀️",
       "video_file": "/root/gow/out/drifter_part52.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 52: Wait until the last 3 seconds: Uncovering Secrets 🕵️‍♀️\n\nSome neighbors are hiding a lot more than just dark secrets. Would you trust this guy? Bookmark this twist — you'll need it for Part 53. 🔖 Send this twist to a dark fantasy fan! 🔁\n\nFollow @citykahani for Part 53 tonight at 07:30 PM IST 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.773695",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-05T13:59:09.709030+05:30",
+      "instagram_media_id": "18043112681891090",
       "first_comment": "Did you spot that twist before the reveal? YES or NO 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18122907166956576",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part52.mp4",
@@ -21114,12 +21114,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "47470777056",
-    "acquired_at": "2026-12-05T08:31:21.737958+05:30",
-    "expires_at": "2026-12-05T14:04:59.737958+05:30",
-    "target_ep": 52,
-    "target_slot": "2026-12-05 14:00"
   }
 }
