@@ -21110,5 +21110,12 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
+  },
+  "cloud_bridge_lease": {
+    "holder_run_id": "47470777056",
+    "acquired_at": "2026-12-05T08:31:21.737958+05:30",
+    "expires_at": "2026-12-05T14:04:59.737958+05:30",
+    "target_ep": 52,
+    "target_slot": "2026-12-05 14:00"
   }
 }
