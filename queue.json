@@ -2748,14 +2748,14 @@
       "date_str": "07 Dec (Morning)",
       "title": "Part 57: Wait until the last 3 seconds: Unexpected Intruders 😱",
       "video_file": "/root/gow/out/drifter_part57.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 57: Wait until the last 3 seconds: Unexpected Intruders 😱\n\nWhen strangers show up with money instead of threats, you know something's terribly wrong. Save this before Part 58 drops! 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 58 today at 02:00 PM IST 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.773945",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-07T10:29:09.741932+05:30",
+      "instagram_media_id": "17920894791513802",
       "first_comment": "Did you spot that twist before the reveal? YES or NO 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18153976873652383",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part57.mp4",
@@ -21126,12 +21126,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "47719508798",
-    "acquired_at": "2026-12-07T05:30:55.350615+05:30",
-    "expires_at": "2026-12-07T10:34:59.350615+05:30",
-    "target_ep": 57,
-    "target_slot": "2026-12-07 10:30"
   }
 }
