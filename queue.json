@@ -2916,14 +2916,14 @@
       "date_str": "08 Dec (Afternoon)",
       "title": "Part 61: The Mafia Boss Recognized That Scar Immediately ⚠️",
       "video_file": "/root/gow/out/drifter_part61.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 61: The Mafia Boss Recognized That Scar Immediately ⚠️\n\nBehind closed doors, loyalty always has a price tag. Who blinks first? Bookmark this twist — you'll need it for Part 62. 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 62 tonight at 09:30 PM IST 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.774156",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-08T15:59:09.350150+05:30",
+      "instagram_media_id": "17991509261886301",
       "first_comment": "Did you spot that twist before the reveal? YES or NO 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18164026192514628",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part61.mp4",
@@ -21132,12 +21132,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "47990826836",
-    "acquired_at": "2026-12-08T10:31:03.334658+05:30",
-    "expires_at": "2026-12-08T16:04:59.334658+05:30",
-    "target_ep": 61,
-    "target_slot": "2026-12-08 16:00"
   }
 }
