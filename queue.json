@@ -3042,14 +3042,14 @@
       "date_str": "09 Dec (Afternoon)",
       "title": "Part 64: They Mocked His Jacket Before Seeing His Watch ⌚",
       "video_file": "/root/gow/out/drifter_part64.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 64: They Mocked His Jacket Before Seeing His Watch ⌚\n\nPower never announces itself loudly. Watch how fast the tables turn. Bookmark this twist — you'll need it for Part 65. 🔖 Send this twist to a dark fantasy fan! 🔁\n\nFollow @citykahani for Part 65 tonight at 07:30 PM IST 🔔\n\n#darkfantasy #hiddenidentity #plottwist #fantasyseries #miniseries",
       "created_at": "2026-11-10T10:56:19.774296",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-09T13:59:10.074500+05:30",
+      "instagram_media_id": "18118560074172692",
       "first_comment": "Team Mercy or Team Vengeance here? Comment below 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18115656107627562",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part64.mp4",
@@ -21139,12 +21139,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "48217502988",
-    "acquired_at": "2026-12-09T08:31:12.845923+05:30",
-    "expires_at": "2026-12-09T14:04:59.845923+05:30",
-    "target_ep": 64,
-    "target_slot": "2026-12-09 14:00"
   }
 }
