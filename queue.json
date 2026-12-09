@@ -3084,14 +3084,14 @@
       "date_str": "09 Dec (Evening)",
       "title": "Part 65: The Security Footage Revealed Everything At Midnight 📹",
       "video_file": "/root/gow/out/drifter_part65.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 65: The Security Footage Revealed Everything At Midnight 📹\n\nMoney exposes people faster than anything else. Watch their faces drop. Wait until the final 5 seconds... Save this reel! 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 66 tomorrow at 08:30 AM IST 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.774341",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-09T19:29:09.363816+05:30",
+      "instagram_media_id": "18092587496312128",
       "first_comment": "Do you think the missing sister is still alive? Drop your theory!",
-      "first_comment_id": null,
+      "first_comment_id": "17900663769415525",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part65.mp4",
@@ -21139,12 +21139,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "48261460032",
-    "acquired_at": "2026-12-09T14:01:12.175869+05:30",
-    "expires_at": "2026-12-09T19:34:59.175869+05:30",
-    "target_ep": 65,
-    "target_slot": "2026-12-09 19:30"
   }
 }
