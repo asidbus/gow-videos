@@ -3210,14 +3210,14 @@
       "date_str": "10 Dec (Evening)",
       "title": "Part 68: A Single Name Made The Entire Cartel Go Silent 🤐",
       "video_file": "/root/gow/out/drifter_part68.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 68: A Single Name Made The Entire Cartel Go Silent 🤐\n\nFive years of silence end right here. Could you stay this calm under pressure? Wait until the final 5 seconds... Save this reel! 🔖 Send this twist to a dark fantasy fan! 🔁\n\nFollow @citykahani for Part 69 tomorrow at 10:30 AM IST 🔔\n\n#fantasythriller #secretpower #twistending #dramaclips #reelseries",
       "created_at": "2026-11-10T10:56:19.774498",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-10T21:29:10.146642+05:30",
+      "instagram_media_id": "18657349030003434",
       "first_comment": "If you had that hidden power, would you hide it or reveal it? 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18108979952199238",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part68.mp4",
@@ -21150,12 +21150,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "48525672867",
-    "acquired_at": "2026-12-10T16:01:24.645762+05:30",
-    "expires_at": "2026-12-10T21:34:59.645762+05:30",
-    "target_ep": 68,
-    "target_slot": "2026-12-10 21:30"
   }
 }
