@@ -3168,14 +3168,14 @@
       "date_str": "10 Dec (Afternoon)",
       "title": "Part 67: Why Did The Bounty Hunter Turn Against His Boss ♟️",
       "video_file": "/root/gow/out/drifter_part67.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 67: Why Did The Bounty Hunter Turn Against His Boss ♟️\n\nThey thought they had already won—until one detail ruined their entire plan. Bookmark this twist — you'll need it for Part 68. 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 68 tonight at 09:30 PM IST 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.774446",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-10T15:59:09.959196+05:30",
+      "instagram_media_id": "18097334702702949",
       "first_comment": "Did you spot that twist before the reveal? YES or NO 👇",
-      "first_comment_id": null,
+      "first_comment_id": "17919523569553505",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part67.mp4",
@@ -21150,12 +21150,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "48476194152",
-    "acquired_at": "2026-12-10T10:31:22.325374+05:30",
-    "expires_at": "2026-12-10T16:04:59.325374+05:30",
-    "target_ep": 67,
-    "target_slot": "2026-12-10 16:00"
   }
 }
