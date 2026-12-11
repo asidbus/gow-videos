@@ -3294,14 +3294,14 @@
       "date_str": "11 Dec (Afternoon)",
       "title": "Part 70: The Dinner Party Turned Into An Interrogation 🍷",
       "video_file": "/root/gow/out/drifter_part70.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 70: The Dinner Party Turned Into An Interrogation 🍷\n\nEvery polite smile in this room hides a knife. Wait until the truth comes out. Bookmark this twist — you'll need it for Part 71. 🔖 Send this twist to a dark fantasy fan! 🔁\n\nFollow @citykahani for Part 71 tonight at 09:30 PM IST 🔔\n\n#darkfantasy #hiddenidentity #plottwist #fantasyseries #miniseries",
       "created_at": "2026-11-10T10:56:19.774599",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-11T15:59:09.647793+05:30",
+      "instagram_media_id": "18136158637763631",
       "first_comment": "Would you stay silent like him or strike back immediately? 👇",
-      "first_comment_id": null,
+      "first_comment_id": "17984859225139441",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part70.mp4",
@@ -21155,12 +21155,5 @@
       "metadata_updated_count": 5,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "48717409526",
-    "acquired_at": "2026-12-11T10:31:20.892737+05:30",
-    "expires_at": "2026-12-11T16:04:59.892737+05:30",
-    "target_ep": 70,
-    "target_slot": "2026-12-11 16:00"
   }
 }
