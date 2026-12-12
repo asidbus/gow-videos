@@ -401,6 +401,39 @@ def send_telegram_alert(message: str):
     except Exception as e:
         log(f"Failed to send Telegram alert: {e}")
 
+def set_github_output(name: str, value) -> None:
+    """Writes a workflow step output using GITHUB_OUTPUT when available."""
+    output_path = os.environ.get("GITHUB_OUTPUT", "").strip()
+    if output_path:
+        try:
+            with open(output_path, "a", encoding="utf-8") as f:
+                f.write(f"{name}={value}\n")
+        except Exception as e:
+            log(f"Warning writing GITHUB_OUTPUT: {e}")
+
+def _sanitize_secret(text: str, secret: str) -> str:
+    if not text or not secret:
+        return text
+    return text.replace(secret, "***")
+
+def pull_latest_main(remote: str = "origin", token: str = "") -> bool:
+    """Pulls origin/main cleanly with rebase, aborting on conflict so git never stays wedged."""
+    try:
+        res = subprocess.run(
+            ["git", "pull", "--rebase", "--autostash", remote, "main"],
+            capture_output=True, text=True, timeout=30,
+        )
+        if res.returncode == 0:
+            return True
+        subprocess.run(["git", "rebase", "--abort"], capture_output=True, text=True, timeout=15)
+        err = _sanitize_secret((res.stderr or res.stdout or "").strip(), token)
+        if err:
+            log(f"Git pull --rebase aborted: {err[:240]}")
+    except Exception as e:
+        subprocess.run(["git", "rebase", "--abort"], capture_output=True, text=True, timeout=15)
+        log(f"Git pull warning: {_sanitize_secret(str(e), token)}")
+    return False
+
 def git_commit_and_push(filepath: str, commit_message: str, trigger_ci: bool = False):
     """
     Commits and pushes changes to GitHub.
@@ -414,8 +447,7 @@ def git_commit_and_push(filepath: str, commit_message: str, trigger_ci: bool = F
     try:
         subprocess.run(["git", "config", "user.name", gh_user], check=True)
         subprocess.run(["git", "config", "user.email", f"{gh_user}@users.noreply.github.com"], check=True)
-        
-        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
+
         subprocess.run(["git", "add", filepath], check=True)
         diff_check = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if diff_check.returncode == 0:
@@ -429,20 +461,22 @@ def git_commit_and_push(filepath: str, commit_message: str, trigger_ci: bool = F
         if token:
             subprocess.run(["git", "config", "--local", "--unset-all", "http.https://github.com/.extraheader"], capture_output=True)
 
-        for attempt in range(2):
-            subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
+        for attempt in range(3):
             push_res = subprocess.run(
                 ["git", "-c", "http.postBuffer=524288000", "push", remote_url, "main"],
                 capture_output=True, text=True, timeout=180,
             )
             if push_res.returncode == 0:
                 break
-            if attempt == 1:
-                raise RuntimeError(push_res.stderr or push_res.stdout or "git push failed")
+            if attempt < 2:
+                pull_latest_main(remote_url, token)
+                continue
+            err = _sanitize_secret(push_res.stderr or push_res.stdout or "git push failed", token)
+            raise RuntimeError(err)
 
         log(f"Git push success: '{final_msg}' (trigger_ci={trigger_ci})")
     except Exception as e:
-        log(f"Git commit/push error: {e}")
+        log(f"Git commit/push error: {_sanitize_secret(str(e), token)}")
 
 def check_active_lease(queue_data: dict) -> bool:
     """Checks if another runner currently holds an active cloud bridge lease."""
@@ -454,7 +488,7 @@ def check_active_lease(queue_data: dict) -> bool:
     holder_run_id = str(lease.get("holder_run_id", "")).strip()
     expires_at_str = lease.get("expires_at", "")
 
-    if not holder_run_id or holder_run_id == current_run_id:
+    if not holder_run_id or holder_run_id == current_run_id or not holder_run_id.isdigit():
         return False
 
     now_ist = datetime.datetime.now(IST)
@@ -488,6 +522,13 @@ def check_active_lease(queue_data: dict) -> bool:
 
 def set_lease(queue_path: str, queue_data: dict, duration_seconds: int, target_ep: int, target_slot: str):
     """Claims the lease and persists to queue.json with [skip ci]."""
+    pull_latest_main()
+    try:
+        with open(queue_path, "r", encoding="utf-8") as f:
+            queue_data = json.load(f)
+    except Exception:
+        pass
+
     now_ist = datetime.datetime.now(IST)
     expires_at = now_ist + datetime.timedelta(seconds=duration_seconds + 300)
     current_run_id = str(os.environ.get("GITHUB_RUN_ID", "local"))
@@ -523,9 +564,25 @@ def post_reel_to_instagram(token: str, video_url: str, caption: str, target_dt: 
         "share_to_feed": "true",
         "access_token": token
     }
-    r = requests.post(create_url, data=payload, timeout=90)
-    res = r.json()
-    if "id" not in res:
+    res = {}
+    for attempt in range(3):
+        try:
+            r = requests.post(create_url, data=payload, timeout=90)
+            res = r.json()
+            if "id" in res:
+                break
+            err = res.get("error", {}) if isinstance(res, dict) else {}
+            if attempt < 2 and (r.status_code >= 500 or err.get("is_transient")):
+                log(f"Transient container creation error (attempt {attempt+1}/3): {res}")
+                time.sleep(5 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Media container creation failed: {res}")
+        except (requests.exceptions.RequestException, ValueError) as net_err:
+            if attempt == 2:
+                raise RuntimeError(f"Media container creation network error: {net_err}")
+            log(f"Network error on container create (attempt {attempt+1}/3): {net_err}")
+            time.sleep(5 * (attempt + 1))
+    else:
         raise RuntimeError(f"Media container creation failed: {res}")
 
     creation_id = res["id"]
@@ -534,7 +591,11 @@ def post_reel_to_instagram(token: str, video_url: str, caption: str, target_dt: 
     for attempt in range(45):
         time.sleep(10)
         status_url = f"{API_BASE}/{creation_id}"
-        s = requests.get(status_url, params={"fields": "status_code,status", "access_token": token}, timeout=45).json()
+        try:
+            s = requests.get(status_url, params={"fields": "status_code,status", "access_token": token}, timeout=45).json()
+        except (requests.exceptions.RequestException, ValueError) as poll_err:
+            log(f"Transient status poll error (attempt {attempt+1}/45): {poll_err}")
+            continue
         code = s.get("status_code")
         if code == "FINISHED":
             log("Instagram video processing FINISHED")
@@ -556,8 +617,25 @@ def post_reel_to_instagram(token: str, video_url: str, caption: str, target_dt: 
 
     log("Publishing media container to Instagram feed...")
     publish_url = f"{API_BASE}/me/media_publish"
-    p = requests.post(publish_url, data={"creation_id": creation_id, "access_token": token}, timeout=90).json()
-    if "id" not in p:
+    p = {}
+    for attempt in range(3):
+        try:
+            pr = requests.post(publish_url, data={"creation_id": creation_id, "access_token": token}, timeout=90)
+            p = pr.json()
+            if "id" in p:
+                break
+            err = p.get("error", {}) if isinstance(p, dict) else {}
+            if attempt < 2 and (pr.status_code >= 500 or err.get("is_transient")):
+                log(f"Transient publish error (attempt {attempt+1}/3): {p}")
+                time.sleep(5 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Publish failed: {p}")
+        except (requests.exceptions.RequestException, ValueError) as net_err:
+            if attempt == 2:
+                raise RuntimeError(f"Publish network error: {net_err}")
+            log(f"Network error on publish (attempt {attempt+1}/3): {net_err}")
+            time.sleep(5 * (attempt + 1))
+    else:
         raise RuntimeError(f"Publish failed: {p}")
 
     media_id = p["id"]
@@ -830,6 +908,19 @@ def process_due_items(queue_path: str, force_id: str = None, target_dt: datetime
             send_telegram_alert(f"⚠️ <b>Publish Failed for @{account_name}</b>\n\nEpisode: {item.get('title')}\nError: <code>{e}</code>")
 
     if published_items:
+        # Refresh origin/main first so any concurrent optimizer edits to upcoming items are preserved
+        if pull_latest_main():
+            try:
+                with open(queue_path, "r", encoding="utf-8") as f:
+                    fresh_data = json.load(f)
+                pub_by_id = {it.get("id"): it for it in published_items if it.get("id")}
+                for idx, cur_item in enumerate(fresh_data.get("items", [])):
+                    if cur_item.get("id") in pub_by_id:
+                        fresh_data["items"][idx] = pub_by_id[cur_item["id"]]
+                queue_data = fresh_data
+            except Exception as merge_err:
+                log(f"Warning merging fresh queue.json (using local copy): {merge_err}")
+
         if "cloud_bridge_lease" in queue_data:
             del queue_data["cloud_bridge_lease"]
 
@@ -856,7 +947,7 @@ def main():
 
     published = process_due_items(args.queue, force_id=args.force_id)
     if published:
-        print(f"::set-output name=published_count::{len(published)}")
+        set_github_output("published_count", len(published))
         sys.exit(0)
 
     if args.force_id or args.no_bridge:
@@ -913,10 +1004,12 @@ def main():
     target_dt, next_item = upcoming[0]
     wait_seconds = (target_dt - now_ist).total_seconds()
 
-    MAX_BRIDGE_SECONDS = 20400  # 5h 40m (fits cleanly within GitHub's 6h runner limit)
+    MAX_BRIDGE_SECONDS = 10800         # 3h 00m max direct wait per runner (avoids 5.5h+ runner drops)
+    MAX_RELAY_HOLD_SECONDS = 10800     # 3h 00m max relay hold per runner
+    TARGET_BRIDGE_LEAD_SECONDS = 9000  # Hand off ~2.5h before slot (30m buffer under MAX_BRIDGE_SECONDS)
 
     # ------------------------------------------------------------------
-    # BRANCH A: Reel is scheduled within 5.5 hours (Direct Bridge Phase)
+    # BRANCH A: Reel is scheduled within 3 hours (Direct Bridge Phase)
     # ------------------------------------------------------------------
     if wait_seconds <= MAX_BRIDGE_SECONDS:
         log(f"🌉 [CloudBridge Direct] Active! Ep #{next_item.get('ep_num')} '{next_item.get('title')}' is scheduled for {next_item.get('scheduled_for')} IST (in {wait_seconds:.0f}s / {wait_seconds/60:.1f}m).")
@@ -928,7 +1021,7 @@ def main():
             rem = (target_dt - curr_ist).total_seconds()
             if rem <= 55:
                 log(f"⚡ [CloudBridge Direct] T-{rem:.1f}s remaining! Syncing latest repo optimizations before container encoding...")
-                subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
+                pull_latest_main()
                 break
 
             time.sleep(min(30, max(5, int(rem - 50))))
@@ -939,7 +1032,7 @@ def main():
                 log(f"🌉 [CloudBridge Direct Heartbeat] Holding alive for {next_item.get('scheduled_for')} IST (T-{rem/60:.1f}m remaining)...")
 
                 try:
-                    subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
+                    pull_latest_main()
                     with open(args.queue, "r", encoding="utf-8") as f_check:
                         fresh_q = json.load(f_check)
                     target_check = next((it for it in fresh_q.get("items", []) if it.get("id") == next_item.get("id")), None)
@@ -952,17 +1045,17 @@ def main():
 
         published = process_due_items(args.queue, force_id=next_item.get("id"), target_dt=target_dt)
         if published:
-            print(f"::set-output name=published_count::{len(published)}")
+            set_github_output("published_count", len(published))
             log(f"🎉 [CloudBridge Direct] Ep #{next_item.get('ep_num')} published on time!")
         sys.exit(0)
 
     # ------------------------------------------------------------------
-    # BRANCH B: Reel is > 5.5 hours away (Cloud Relay Baton Pass Phase)
+    # BRANCH B: Reel is > 3 hours away (Cloud Relay Baton Pass Phase)
     # ------------------------------------------------------------------
     hours = wait_seconds / 3600
     log(f"🏃 [CloudRelay Baton Pass] Next reel Ep #{next_item.get('ep_num')} is scheduled for {next_item.get('scheduled_for')} IST ({hours:.1f}h away).")
     
-    relay_hold_seconds = min(18000, max(1800, int(wait_seconds - 18000)))
+    relay_hold_seconds = min(MAX_RELAY_HOLD_SECONDS, max(1800, int(wait_seconds - TARGET_BRIDGE_LEAD_SECONDS)))
     log(f"🏃 [CloudRelay Baton Pass] Holding runner for {relay_hold_seconds/3600:.1f} hours, then handing off to fresh runner.")
 
     set_lease(args.queue, queue_data, relay_hold_seconds, next_item.get('ep_num'), next_item.get('scheduled_for'))
@@ -985,7 +1078,7 @@ def main():
             log(f"🏃 [CloudRelay Heartbeat] Holding relay (T-{rem_hold/60:.1f}m until baton pass, Ep #{next_item.get('ep_num')} at {next_item.get('scheduled_for')} IST)...")
 
             try:
-                subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], capture_output=True, text=True, timeout=30)
+                pull_latest_main()
                 with open(args.queue, "r", encoding="utf-8") as f_check:
                     fresh_q = json.load(f_check)
                 target_check = next((it for it in fresh_q.get("items", []) if it.get("id") == next_item.get("id")), None)
@@ -996,6 +1089,7 @@ def main():
             except Exception as e:
                 log(f"Git check warning: {e}")
 
+    pull_latest_main()
     with open(args.queue, "r", encoding="utf-8") as f:
         q_final = json.load(f)
 
