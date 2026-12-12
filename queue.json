@@ -3420,14 +3420,14 @@
       "date_str": "12 Dec (Evening)",
       "title": "Part 73: The Lawyer Smiled When They Asked About The Clause 📂",
       "video_file": "/root/gow/out/drifter_part73.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 73: The Lawyer Smiled When They Asked About The Clause 📂\n\nThey pushed the one person who had nothing left to lose. Bookmark this twist — you'll need it for Part 74. 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 74 tomorrow at 08:30 AM IST 🔔\n\n#darkfantasy #hiddenidentity #plottwist #fantasyseries #miniseries",
       "created_at": "2026-11-10T10:56:19.774764",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-12T19:29:09.584557+05:30",
+      "instagram_media_id": "18115289051264216",
       "first_comment": "If you had that hidden power, would you hide it or reveal it? 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18139253890678880",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part73.mp4",
@@ -21161,12 +21161,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "48968920791",
-    "acquired_at": "2026-12-12T17:00:51.947733+05:30",
-    "expires_at": "2026-12-12T19:34:59.947733+05:30",
-    "target_ep": 73,
-    "target_slot": "2026-12-12 19:30"
   }
 }
