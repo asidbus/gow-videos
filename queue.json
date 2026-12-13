@@ -3546,14 +3546,14 @@
       "date_str": "13 Dec (Evening)",
       "title": "Part 76: The Blackmail Tape Played Over Every Screen 📺",
       "video_file": "/root/gow/out/drifter_part76.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 76: The Blackmail Tape Played Over Every Screen 📺\n\nOne wrong move and decades of secrets collapse in seconds. Bookmark this twist — you'll need it for Part 77. 🔖 Send this twist to a dark fantasy fan! 🔁\n\nFollow @citykahani for Part 77 tomorrow at 08:30 AM IST 🔔\n\n#fantasythriller #secretpower #twistending #dramaclips #reelseries",
       "created_at": "2026-11-10T10:56:19.774910",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-13T19:29:07.464010+05:30",
+      "instagram_media_id": "18110616731330661",
       "first_comment": "Did you expect that twist, or did you see it coming early?",
-      "first_comment_id": null,
+      "first_comment_id": "17943606330199576",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part76.mp4",
@@ -21167,12 +21167,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "49104093923",
-    "acquired_at": "2026-12-13T17:00:58.996992+05:30",
-    "expires_at": "2026-12-13T19:34:59.996992+05:30",
-    "target_ep": 76,
-    "target_slot": "2026-12-13 19:30"
   }
 }
