@@ -3504,14 +3504,14 @@
       "date_str": "13 Dec (Afternoon)",
       "title": "Part 75: An Unexpected Ally Saved Her At The Last Second 🤝",
       "video_file": "/root/gow/out/drifter_part75.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 75: An Unexpected Ally Saved Her At The Last Second 🤝\n\nMoney exposes people faster than anything else. Watch their faces drop. Save this before Part 76 drops! 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 76 tonight at 07:30 PM IST 🔔\n\n#darkfantasy #hiddenidentity #plottwist #fantasyseries #miniseries",
       "created_at": "2026-11-10T10:56:19.774862",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-13T13:59:09.413987+05:30",
+      "instagram_media_id": "18088902101336284",
       "first_comment": "Would you stay silent like him or strike back immediately? 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18446593888198270",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part75.mp4",
@@ -21167,12 +21167,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "49074396505",
-    "acquired_at": "2026-12-13T11:30:45.426519+05:30",
-    "expires_at": "2026-12-13T14:04:59.426519+05:30",
-    "target_ep": 75,
-    "target_slot": "2026-12-13 14:00"
   }
 }
