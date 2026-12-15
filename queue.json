@@ -3756,14 +3756,14 @@
       "date_str": "15 Dec (Afternoon)",
       "title": "Part 81: The Secret Vault Held More Than Just Cash 🔐",
       "video_file": "/root/gow/out/drifter_part81.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 81: The Secret Vault Held More Than Just Cash 🔐\n\nBehind closed doors, loyalty always has a price tag. Who blinks first? Save this before Part 82 drops! 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 82 tonight at 09:30 PM IST 🔔\n\n#darkfantasy #hiddenidentity #plottwist #fantasyseries #miniseries",
       "created_at": "2026-11-10T10:56:19.775131",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-15T15:59:10.137378+05:30",
+      "instagram_media_id": "18160467061525668",
       "first_comment": "Who holds the real power in this scene? Drop your verdict 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18125056210989932",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part81.mp4",
@@ -21181,12 +21181,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "49493103013",
-    "acquired_at": "2026-12-15T13:30:46.820534+05:30",
-    "expires_at": "2026-12-15T16:04:59.820534+05:30",
-    "target_ep": 81,
-    "target_slot": "2026-12-15 16:00"
   }
 }
