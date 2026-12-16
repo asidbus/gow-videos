@@ -553,15 +553,16 @@ def clear_lease(queue_path: str, queue_data: dict):
         with open(queue_path, "w", encoding="utf-8") as f:
             json.dump(queue_data, f, indent=2, ensure_ascii=False)
 
-def post_reel_to_instagram(token: str, video_url: str, caption: str, target_dt: datetime.datetime = None) -> str:
+def post_reel_to_instagram(token: str, video_url: str, caption: str, target_dt: datetime.datetime = None, is_ai_generated: bool = True) -> str:
     """Posts a video reel using Instagram Graph API with millisecond precision."""
-    log(f"Creating media container from CDN URL: {video_url}")
+    log(f"Creating media container from CDN URL: {video_url} (is_ai_generated={is_ai_generated})")
     create_url = f"{API_BASE}/me/media"
     payload = {
         "media_type": "REELS",
         "video_url": video_url,
         "caption": caption,
         "share_to_feed": "true",
+        "is_ai_generated": "true" if is_ai_generated else "false",
         "access_token": token
     }
     res = {}
@@ -642,14 +643,15 @@ def post_reel_to_instagram(token: str, video_url: str, caption: str, target_dt: 
     log(f"Reel successfully published! Media ID: {media_id}")
     return media_id
 
-def publish_story_to_instagram(video_url: str, token: str) -> Optional[Dict[str, str]]:
+def publish_story_to_instagram(video_url: str, token: str, is_ai_generated: bool = True) -> Optional[Dict[str, str]]:
     """Posts a video reel as an Instagram Story via Instagram Graph API."""
     try:
-        log(f"📱 Creating Instagram Story container from: {video_url}")
+        log(f"📱 Creating Instagram Story container from: {video_url} (is_ai_generated={is_ai_generated})")
         create_url = f"{API_BASE}/me/media"
         payload = {
             "media_type": "STORIES",
             "video_url": video_url,
+            "is_ai_generated": "true" if is_ai_generated else "false",
             "access_token": token
         }
         r = requests.post(create_url, data=payload, timeout=90)
@@ -763,13 +765,18 @@ def process_due_items(queue_path: str, force_id: str = None, target_dt: datetime
         local_repo_video = os.path.join(os.path.dirname(queue_path), video_filename)
         caption = item.get("caption") or item.get("title", "")
         first_comment = item.get("first_comment")
+        is_ai_generated = item.get("is_ai_generated")
+        if is_ai_generated is None:
+            is_ai_generated = acc_info.get("is_ai_generated", True)
+        is_ai_generated = bool(is_ai_generated)
 
         # 1. Instagram Reel Publish
         try:
-            media_id = post_reel_to_instagram(token, cdn_url, caption, target_dt=target_dt)
+            media_id = post_reel_to_instagram(token, cdn_url, caption, target_dt=target_dt, is_ai_generated=is_ai_generated)
             item["status"] = "posted"
             item["posted_at"] = now_ist.isoformat()
             item["instagram_media_id"] = media_id
+            item["is_ai_generated"] = is_ai_generated
 
             if first_comment:
                 time.sleep(5)
@@ -792,7 +799,7 @@ def process_due_items(queue_path: str, force_id: str = None, target_dt: datetime
             story_url = None
             if os.environ.get("AUTO_POST_STORY", "").strip().lower() in ("1", "true", "yes"):
                 try:
-                    story_res = publish_story_to_instagram(cdn_url, token)
+                    story_res = publish_story_to_instagram(cdn_url, token, is_ai_generated=is_ai_generated)
                     if story_res:
                         item["instagram_story_id"] = story_res.get("id")
                         item["instagram_story_url"] = story_res.get("permalink")
