@@ -3882,14 +3882,14 @@
       "date_str": "16 Dec (Afternoon)",
       "title": "Part 84: When The Hunter Realizes He Walked Into A Trap 🕸️",
       "video_file": "/root/gow/out/drifter_part84.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 84: When The Hunter Realizes He Walked Into A Trap 🕸️\n\nPower never announces itself loudly. Watch how fast the tables turn. Save this before Part 85 drops! 🔖 Send this twist to a dark fantasy fan! 🔁\n\nFollow @citykahani for Part 85 tonight at 09:30 PM IST 🔔\n\n#darkfantasy #revenge #plottwist #thrillerseries #watchtillend",
       "created_at": "2026-11-10T10:56:19.775283",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-16T15:59:09.323785+05:30",
+      "instagram_media_id": "18143011645734970",
       "first_comment": "Team Mercy or Team Vengeance here? Comment below 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18167111584493663",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part84.mp4",
@@ -3910,7 +3910,8 @@
       ],
       "youtube_description": "Part 84: When The Hunter Realizes He Walked Into A Trap 🕸️\nPower never announces itself loudly. Watch how fast the tables turn.\n\n🔔 Subscribe to @citykahani for Part 85!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 4,
-      "last_tuned_for_media_id": "17972994333077214"
+      "last_tuned_for_media_id": "17972994333077214",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part85",
@@ -21188,12 +21189,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "49748907538",
-    "acquired_at": "2026-12-16T13:31:02.975618+05:30",
-    "expires_at": "2026-12-16T16:04:59.975618+05:30",
-    "target_ep": 84,
-    "target_slot": "2026-12-16 16:00"
   }
 }
