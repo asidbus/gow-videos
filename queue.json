@@ -3925,14 +3925,14 @@
       "date_str": "16 Dec (Evening)",
       "title": "Part 85: One Wrong Word Exposed The Mole Inside 🎙️",
       "video_file": "/root/gow/out/drifter_part85.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "hi",
       "caption": "Part 85: One Wrong Word Exposed The Mole Inside 🎙️\n\nMoney exposes people faster than anything else. Watch their faces drop. Bookmark this twist — you'll need it for Part 86. 🔖 Share this before the next reveal drops tonight! 🔁\n\nFollow @citykahani for Part 86 tomorrow at 10:30 AM IST 🔔\n\n#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
       "created_at": "2026-11-10T10:56:19.775329",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-16T21:29:10.135353+05:30",
+      "instagram_media_id": "18079448873743504",
       "first_comment": "Do you think the missing sister is still alive? Drop your theory!",
-      "first_comment_id": null,
+      "first_comment_id": "18122536567800189",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part85.mp4",
@@ -3953,7 +3953,8 @@
       ],
       "youtube_description": "Part 85: One Wrong Word Exposed The Mole Inside 🎙️\nMoney exposes people faster than anything else. Watch their faces drop.\n\n🔔 Subscribe to @citykahani for Part 86!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 4,
-      "last_tuned_for_media_id": "17972994333077214"
+      "last_tuned_for_media_id": "17972994333077214",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part86",
@@ -21189,12 +21190,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "49808191687",
-    "acquired_at": "2026-12-16T19:01:21.323240+05:30",
-    "expires_at": "2026-12-16T21:35:00.323240+05:30",
-    "target_ep": 85,
-    "target_slot": "2026-12-16 21:30"
   }
 }
