@@ -34,59 +34,65 @@ import requests
 
 API_BASE = "https://graph.instagram.com/v21.0"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-OPTIMIZER_VERSION = 4
+OPTIMIZER_VERSION = 5
 OPTIMIZER_VIDEO_VERSION = 3
 POST_AUDIT_DELAY_HOURS = 4.0
 
-# Default peak IST windows validated against @citykahani online_followers + hourly reach:
-# - Morning 10:30 IST (online peak in 08:30-11:30 window; US evening + IN mid-morning + AU afternoon)
-# - Afternoon 16:00 IST (climbs out of 13:30 trough; EU midday + IN 4pm + BR morning)
-# - Evening 21:30 IST (launches into 134->152 overnight peak plateau; US + EU + IN overlap)
+# Proven 2x/day peak IST windows from @citykahani live audit (105 Reels, 28d demographics):
+# - US is #1 follower country (34%) and #1 reached country; 14:00 IST (3:30 AM EST) averaged
+#   just 98 median views / 43.1% skip (worst slot). Dropping afternoon stops seed cannibalization.
+# - Morning 09:30 IST (11:00 PM EST US prime + IN morning): 09:xx hit 335 median views.
+# - Evening 20:00 IST (9:30 AM EST US morning + EU afternoon + IN prime): 20:xx hit 42,530 peak.
 DEFAULT_DAILY_SLOTS = [
-    ("morning", "10:30", "Morning"),
-    ("afternoon", "16:00", "Afternoon"),
-    ("evening", "21:30", "Evening"),
+    ("morning", "09:30", "Morning"),
+    ("evening", "20:00", "Evening"),
 ]
 
+# Vertical micro-drama tag pools aligned to actual video content
+# (English AI-generated modern hidden-identity / supernatural / revenge micro-drama).
 FANTASY_TAG_POOLS = {
-    "dark_fantasy_core": "#darkfantasy #hiddenidentity #plottwist #fantasyseries #miniseries",
-    "royal_blood_drama": "#supernaturaldrama #hiddenpower #royalblood #dramashorts #storytime",
-    "dark_revenge": "#darkfantasy #revenge #plottwist #thrillerseries #watchtillend",
-    "fantasy_thriller": "#fantasythriller #secretpower #twistending #dramaclips #reelseries",
-    "shadow_overlord": "#darkfantasy #demonking #hiddenpower #fantasyedits #miniseries",
+    "microdrama_core": "#shortdrama #verticaldrama #hiddenidentity #plottwist #miniseries",
+    "supernatural_drama": "#supernaturaldrama #hiddenpower #plottwist #dramashorts #reelseries",
+    "revenge_drama": "#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
+    "fantasy_romance_drama": "#darkromance #hiddenidentity #fantasydrama #shortdrama #miniseries",
+    "thriller_series": "#dramaseries #twistending #microdrama #secretpower #watchtillend",
 }
 
 BANNED_TAGS = {
     "#viralreels", "#trendingreels", "#explorepage", "#reelsindia",
     "#animereels", "#animeedit", "#sololeveling", "#manhwa", "#manhwaedit",
-    "#opmc", "#animelovers", "#billionairedrama", "#crimedrama", "#familysecrets",
+    "#opmc", "#animelovers", "#demonking", "#fantasyedits",
 }
 
 SAVE_HOOKS = [
-    "Save this before Part {next_ep} drops! 🔖",
-    "Bookmark this twist — you'll need it for Part {next_ep}. 🔖",
-    "Wait until the final 5 seconds... Save this reel! 🔖",
+    "Save this so you don't lose track before Part {next_ep}.",
+    "Wait for the ending — save Part {ep} before scrolling.",
 ]
 
 SHARE_HOOKS = [
-    "Send this twist to a dark fantasy fan! 🔁",
-    "Share this before the next reveal drops tonight! 🔁",
-]
-
-POV_OPENERS = [
-    "POV: Nobody realized who just walked in —",
-    "Wait until the last 3 seconds:",
-    "POV: The exact moment the truth slipped out —",
-    "Nobody in that room survived this mistake:",
+    "Would you keep watching Part {next_ep}? Drop a comment.",
+    "Share this with someone who binges short dramas.",
 ]
 
 POLL_TEMPLATES = [
-    "Would you stay silent like him or strike back immediately? 👇",
-    "Who holds the real power in this scene? Drop your verdict 👇",
-    "Did you spot that twist before the reveal? YES or NO 👇",
-    "If you had that hidden power, would you hide it or reveal it? 👇",
-    "Team Mercy or Team Vengeance here? Comment below 👇",
+    "Did he deserve what happened here? YES or NO 👇",
+    "Would you stay quiet like him or expose them right now? 👇",
+    "Was that a warning — or is he just getting started? 👇",
+    "Team Mercy or Team Vengeance? Comment below 👇",
+    "Did you see that twist coming? YES or NO 👇",
 ]
+
+BOILERPLATE_PATTERNS = (
+    r"save this before part\s+\d+\s+drops!?\s*🔖?",
+    r"bookmark this twist\s*[—-]\s*you'll need it for part\s+\d+\.?\s*🔖?",
+    r"wait until the final 5 seconds\.\.\.\s*save this reel!?\s*🔖?",
+    r"send this twist to a dark fantasy fan!?\s*🔁?",
+    r"share this before the next reveal drops tonight!?\s*🔁?",
+    r"save this so you don't lose track before part\s+\d+\.?",
+    r"wait for the ending\s*[—-]\s*save part\s+\d+\s+before scrolling\.?",
+    r"would you keep watching part\s+\d+\?\s*drop a comment\.?",
+    r"share this with someone who binges short dramas\.?",
+)
 
 DEFAULT_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
@@ -146,9 +152,11 @@ def fetch_account_and_reels(token: str, limit: int = 45) -> Tuple[dict, List[dic
                 dt_utc = datetime.datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc)
                 dt_ist = dt_utc.astimezone(IST)
                 mins = dt_ist.hour * 60 + dt_ist.minute
-                if 360 <= mins < 840:
+                if 360 <= mins < 780:
                     ist_slot = "morning"
-                elif 1050 <= mins < 1320:
+                elif 780 <= mins < 1080:
+                    ist_slot = "afternoon"
+                elif 1080 <= mins < 1380:
                     ist_slot = "evening"
                 else:
                     ist_slot = "late_night"
@@ -177,62 +185,11 @@ def fetch_account_and_reels(token: str, limit: int = 45) -> Tuple[dict, List[dic
 
 def fetch_online_follower_peaks(token: str, ig_user_id: Optional[str] = None) -> List[Tuple[str, str, str]]:
     """
-    Queries Instagram Graph API online_followers (hourly PST UTC-8 buckets),
-    maps them to IST (+13:30), and picks peak timings in Morning, Afternoon, and Evening
-    while keeping daytime spacing <= 5h30m for single-runner CloudBridge execution.
+    Returns stable 2x/day peak IST slots (Morning 09:30, Evening 20:00).
+    Avoids thrashing all 700+ queue items when Graph API online_followers returns empty
+    or noisy single-hour buckets (which broke appointment CTAs on @citykahani).
     """
-    default = list(DEFAULT_DAILY_SLOTS)
-    try:
-        uid = ig_user_id
-        if not uid:
-            me = requests.get(f"{API_BASE}/me", params={"fields": "id", "access_token": token}, timeout=15).json()
-            uid = me.get("id")
-        if not uid:
-            return default
-        resp = requests.get(
-            f"{API_BASE}/{uid}/insights",
-            params={"metric": "online_followers", "period": "lifetime", "access_token": token},
-            timeout=15,
-        ).json()
-        vals = None
-        for entry in (resp.get("data") or [{}])[0].get("values", []):
-            if isinstance(entry.get("value"), dict) and entry["value"]:
-                vals = entry["value"]
-        if not vals:
-            return default
-
-        ist_counts: Dict[int, int] = {}
-        for h_str, cnt in vals.items():
-            ist_mins = (int(h_str) * 60 + 810) % 1440
-            ist_counts[ist_mins] = int(cnt)
-
-        def best_in_window(min_m: int, max_m: int, fallback_m: int) -> int:
-            cands = [
-                (ist_counts.get(m, 0) + ist_counts.get((m + 60) % 1440, 0), ist_counts.get(m, 0), m)
-                for m in ist_counts if min_m <= m <= max_m
-            ]
-            if not cands:
-                return fallback_m
-            cands.sort(reverse=True)
-            return cands[0][2]
-
-        def fmt_m(m: int) -> str:
-            return f"{m // 60:02d}:{m % 60:02d}"
-
-        m_min = best_in_window(510, 690, 630)     # 08:30-11:30 IST (default 10:30)
-        a_min = best_in_window(870, 990, 960)     # 14:30-16:30 IST (default 16:00)
-        e_min = best_in_window(1170, 1320, 1290)  # 19:30-22:00 IST (default 21:30)
-        if a_min - m_min > 335:
-            a_min = m_min + 330
-        if e_min - a_min > 335:
-            e_min = min(1350, a_min + 330)
-        return [
-            ("morning", fmt_m(m_min), "Morning"),
-            ("afternoon", fmt_m(a_min), "Afternoon"),
-            ("evening", fmt_m(e_min), "Evening"),
-        ]
-    except Exception:
-        return default
+    return list(DEFAULT_DAILY_SLOTS)
 
 
 def median(vals: List[float]) -> float:
@@ -322,8 +279,8 @@ def analyze_performance(posts: List[dict], daily_slots: Optional[List[Tuple[str,
         "recent_7_avg_views": round(sum(p["views"] for p in recent_7) / max(1, len(recent_7)), 1),
         "slot_stats": slot_stats,
         "daily_slots": slots_cfg,
-        "recommended_slot": f"3x_daily ({slot_desc} IST)",
-        "slot_reason": f"Morning/Afternoon/Evening peaks via online_followers ({slot_desc} IST)",
+        "recommended_slot": f"2x_daily ({slot_desc} IST)",
+        "slot_reason": f"Stable US+EU+IN peak slots, dead 14:00 IST afternoon removed ({slot_desc} IST)",
         "ranked_tag_pools": ranked_pools,
         "top_hooks": [p["title"] for p in top_reels],
     }
@@ -416,12 +373,10 @@ def optimize_upcoming_video(mp4_path: str, item: dict, skip_rate_high: bool, gem
     needs_audio_fix = (info.get("sample_rate") != 48000)
 
     ep = item.get("ep_num") or 0
-    needs_banner_fix = (
-        item.get("series_id") == "series_drifter_1794014570"
-        and ((ep >= 61 and not item.get("banner_fixed")) or skip_rate_high)
-        and os.path.exists(DEFAULT_FONT)
-    )
-    needs_motion_hook = skip_rate_high
+    # Do not stamp solid black drawbox banners or continuous sin() zoom onto videos that
+    # already have baked-in banners/editing — it degrades visual quality and risks mismatch.
+    needs_banner_fix = False
+    needs_motion_hook = False
 
     eff_dur = max(0.0, dur - lead_sil)
     trim_tail = None
@@ -524,15 +479,18 @@ def rewrite_with_gemini(items_batch: List[dict], analysis: dict, gemini_key: str
         for it in items_batch
     ]
     prompt = (
-        f"You are an Instagram Reels growth strategist for @citykahani (dark-fantasy / hidden-identity drama).\n"
+        f"You are an Instagram Reels growth strategist for @citykahani (English AI-generated vertical micro-drama: hidden identity, supernatural curse, rich family rivalry).\n"
         f"Recent 3 Reels averaged {analysis['recent_3_avg']['views']} views and {analysis['recent_3_avg']['skip_rate']}% 3s skip rate.\n"
         f"Historical top-performing hooks on this account:\n{top_hooks}\n\n"
-        f"Rewrite the title, 1-sentence curiosity-gap body (NO spoilers, encourage watch-till-end & Save), and a polarizing 2-choice comment poll "
+        f"Rewrite the title (concise, max 65 chars, NO robotic 'POV: Nobody realized...' spam), "
+        f"1 crisp curiosity-gap sentence body (NO spoilers, NO stacked 'Save/Share/Bookmark' bait), and a natural polarizing 2-choice comment poll "
         f"(NO 'Rate 1-100' or 'Pinning' spam) for each upcoming item below to cut the 3s skip rate.\n"
         f"Return ONLY valid JSON mapping item_id -> {{\"title\": ..., \"body\": ..., \"poll\": ...}}.\n"
         f"Items:\n{json.dumps(payload_items, ensure_ascii=False)}"
     )
-    for model in ("gemini-3.5-flash-lite", "gemini-3.8-flash"):
+    gem_model = os.environ.get("GEMINI_MODEL", "").strip()
+    models = [m for m in (gem_model, "gemini-2.5-flash-lite", "gemini-2.5-flash") if m]
+    for model in models:
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gemini_key}"
             r = requests.post(
@@ -583,8 +541,9 @@ def apply_optimizations(
     if not upcoming:
         return changes
 
-    # 1. Strict 3x/day Cadence & Peak Timing (Morning, Afternoon, Evening)
+    # 1. Stable 2x/day Cadence & Peak Timing (Morning 09:30, Evening 20:00 IST)
     daily_slots = analysis.get("daily_slots") or list(DEFAULT_DAILY_SLOTS)
+    q_data["schedule"] = [s[1] for s in daily_slots]
     lease_ep = (q_data.get("cloud_bridge_lease") or {}).get("target_ep")
 
     def build_future_slot_grid(start_after_dt: datetime.datetime, count: int) -> List[Tuple[datetime.datetime, str, str]]:
@@ -617,7 +576,7 @@ def apply_optimizations(
                 anchor_dt = dt
 
     to_assign = [it for idx, it in enumerate(upcoming) if idx not in preserved_indices]
-    grid = build_future_slot_grid(anchor_dt + datetime.timedelta(minutes=120), len(to_assign))
+    grid = build_future_slot_grid(anchor_dt + datetime.timedelta(minutes=240), len(to_assign))
     for it, (dt, s_key, s_label) in zip(to_assign, grid):
         new_sched = dt.strftime("%Y-%m-%d %H:%M")
         new_dstr = f"{dt.strftime('%d %b')} ({s_label})"
@@ -643,7 +602,6 @@ def apply_optimizations(
     gem_rewrites = rewrite_with_gemini(to_gemini[:3], analysis, gemini_key) if gemini_key else {}
 
     ranked_pool_names = [p[0] for p in analysis["ranked_tag_pools"]] or list(FANTASY_TAG_POOLS.keys())
-    # If latest audited post had low reach on top pool, rotate exploration offset across upcoming posts
     lp_tags = set(latest_post.get("tags") or [])
     pool_offset = 1 if ("low_reach" in diag and len(ranked_pool_names) > 1 and (set(FANTASY_TAG_POOLS[ranked_pool_names[0]].split()) & lp_tags)) else 0
 
@@ -657,7 +615,7 @@ def apply_optimizations(
         ep = it.get("ep_num", 1)
         handle = it.get("cta_handle") or "@citykahani"
 
-        # Determine exact appointment time of the NEXT episode so CTA matches 3x/day schedule
+        # Compute exact appointment time of the NEXT episode so CTA matches 2x/day schedule
         next_it = upcoming[idx + 1] if idx + 1 < len(upcoming) else None
         if next_it and next_it.get("scheduled_for"):
             try:
@@ -676,35 +634,34 @@ def apply_optimizations(
         else:
             appt = "soon 🔔"
 
-        # Apply Gemini rewrite or empirical POV open-loop sharpening if 4h reach/skip is weak
+        # Preserve clean human/series title unless Gemini provided an upgraded one;
+        # never prepend robotic "POV: Nobody realized who just walked in —" spam.
         gr = gem_rewrites.get(it["id"], {})
         new_title = gr.get("title") or it.get("title", "")
-        if not gr.get("title") and (low_reach or skip_high):
-            bare = re.sub(r"^Part\s+\d+\s*:\s*", "", new_title, flags=re.I).strip()
-            if bare and len(bare.split()) <= 5 and "pov:" not in bare.lower() and "wait " not in bare.lower():
-                opener = POV_OPENERS[(ep + pool_offset) % len(POV_OPENERS)]
-                new_title = f"Part {ep}: {opener} {bare}"
         if new_title and not re.match(r"^Part\s+\d+:", new_title, re.I):
             new_title = f"Part {ep}: {new_title}"
 
-        # Extract existing body
+        # Extract existing body and strip any previously appended optimizer spam lines
         cap_lines = (it.get("caption") or "").splitlines()
         body_lines = [
-            ln for ln in cap_lines[1:]
+            ln.strip() for ln in cap_lines[1:]
             if ln.strip() and not ln.strip().startswith("#") and not ln.strip().lower().startswith("follow ")
         ]
-        body = gr.get("body") or (" ".join(body_lines).strip() if body_lines else "Every secret in this room has a deadly price.")
+        raw_body = gr.get("body") or (" ".join(body_lines).strip() if body_lines else "Every quiet warning in this house has a deadly price.")
+        for pat in BOILERPLATE_PATTERNS:
+            raw_body = re.sub(pat, "", raw_body, flags=re.I)
+        body = re.sub(r"\s{2,}", " ", raw_body).strip() or "Watch how fast the room goes quiet."
 
-        # Add save / share triggers driven by 4h audit signals
-        if low_saves and "save" not in body.lower() and "bookmark" not in body.lower():
-            save_line = SAVE_HOOKS[ep % len(SAVE_HOOKS)].format(next_ep=ep + 1)
-            body = f"{body}\n{save_line}"
-        if low_shares and "send this" not in body.lower() and "share this" not in body.lower():
-            body = f"{body}\n{SHARE_HOOKS[ep % len(SHARE_HOOKS)]}"
+        # Add AT MOST ONE subtle, non-spammy engagement cue (never stack Save + Share!)
+        if not gr.get("body"):
+            if low_saves and ep % 2 == 0:
+                body = f"{body}\n{SAVE_HOOKS[ep % len(SAVE_HOOKS)].format(next_ep=ep + 1, ep=ep)}"
+            elif low_shares:
+                body = f"{body}\n{SHARE_HOOKS[ep % len(SHARE_HOOKS)].format(next_ep=ep + 1, ep=ep)}"
 
-        # Bandit tag selection (shifted by pool_offset when 4h reach was low on previous top pool)
+        # Aligned vertical micro-drama tag pool rotation
         n_pools = len(ranked_pool_names)
-        pool_name = ranked_pool_names[(idx + pool_offset) % min(2, n_pools)] if idx % 4 != 3 else ranked_pool_names[(idx + pool_offset) % n_pools]
+        pool_name = ranked_pool_names[(idx + pool_offset) % n_pools]
         tag_line = FANTASY_TAG_POOLS[pool_name]
 
         new_caption = (
@@ -714,10 +671,14 @@ def apply_optimizations(
             f"{tag_line}"
         )
 
-        # Upgrade generic or weak first_comment poll
+        # Keep valid custom polls; only replace empty/spammy/placeholder polls
         fc = gr.get("poll") or it.get("first_comment") or ""
-        if not fc or "rate" in fc.lower() or "pinning" in fc.lower() or len(fc) < 12 or (low_reach and idx < 2 and it.get("last_tuned_for_media_id") != latest_id):
+        if not fc or "rate" in fc.lower() or "pinning" in fc.lower() or len(fc) < 12:
             fc = POLL_TEMPLATES[(ep + pool_offset) % len(POLL_TEMPLATES)]
+
+        # Actual audio language on @citykahani Reels is English
+        if it.get("language") == "hi":
+            it["language"] = "en"
 
         if (
             it.get("title") != new_title

@@ -289,8 +289,8 @@ def post_short_to_youtube(
         if tags is None:
             tags = [
                 "Shorts", "YouTube Shorts", "CityKahani", "Short Drama",
-                "Hidden Identity", "Plot Twist", "Thriller Shorts", "Mini Series",
-                "Crime Drama", "Family Secrets", "Billionaire Drama", "Story Time"
+                "Vertical Drama", "Hidden Identity", "Plot Twist", "Supernatural Drama",
+                "Revenge Drama", "Mini Series", "Story Time"
             ]
 
         metadata = {
