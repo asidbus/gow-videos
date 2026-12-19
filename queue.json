@@ -4311,14 +4311,14 @@
       "date_str": "19 Dec (Evening)",
       "title": "Part 94: The Secret Account Led Straight To Her Uncle 🏦",
       "video_file": "/root/gow/out/drifter_part94.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 94: The Secret Account Led Straight To Her Uncle 🏦\n\nPower never announces itself loudly. Watch how fast the tables turn.\nSave this so you don't lose track before Part 95.\n\nFollow @citykahani for Part 95 tomorrow at 09:30 AM IST 🔔\n\n#supernaturaldrama #hiddenpower #plottwist #dramashorts #reelseries",
       "created_at": "2026-11-10T10:56:19.775779",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-19T19:59:09.779753+05:30",
+      "instagram_media_id": "18118147868229550",
       "first_comment": "Would you stay quiet and gather proof, or confront them immediately?",
-      "first_comment_id": null,
+      "first_comment_id": "18109872218638056",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part94.mp4",
@@ -4338,7 +4338,8 @@
       ],
       "youtube_description": "Part 94: The Secret Account Led Straight To Her Uncle 🏦\nPower never announces itself loudly. Watch how fast the tables turn.\n\n🔔 Subscribe to @citykahani for Part 95!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "17950790391367194"
+      "last_tuned_for_media_id": "17950790391367194",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part95",
@@ -21219,12 +21220,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "50482058741",
-    "acquired_at": "2026-12-19T17:01:57.447083+05:30",
-    "expires_at": "2026-12-19T20:04:59.447083+05:30",
-    "target_ep": 94,
-    "target_slot": "2026-12-19 20:00"
   }
 }
