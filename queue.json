@@ -4269,14 +4269,14 @@
       "date_str": "19 Dec (Afternoon)",
       "title": "Part 93: He Mocked The Curse… Then His Nose Started Bleeding 🩸",
       "video_file": "/root/gow/out/drifter_part93.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 93: He Mocked The Curse… Then His Nose Started Bleeding 🩸\n\nHe laughed off the warning right in front of his family. Watch their faces when the blood hits the napkin.\n\nFollow @citykahani for Part 94 tonight at 08:00 PM IST 🔔\n\n#shortdrama #verticaldrama #hiddenidentity #plottwist #miniseries",
       "created_at": "2026-11-10T10:56:19.775733",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-19T13:59:09.328643+05:30",
+      "instagram_media_id": "17950790391367194",
       "first_comment": "Was that Cyrus's curse kicking in — or just the first warning? 👇",
-      "first_comment_id": null,
+      "first_comment_id": "18114655838574221",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part93.mp4",
@@ -4296,7 +4296,8 @@
       ],
       "youtube_description": "Part 93: He Mocked The Curse… Then His Nose Started Bleeding 🩸\nHe laughed off the warning right in front of his family. Watch their faces when the blood hits the napkin.\n\n🔔 Subscribe to @citykahani for Part 94!\n\n#Shorts #ShortDrama #VerticalDrama #PlotTwist #HiddenIdentity #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18489565021114158"
+      "last_tuned_for_media_id": "18489565021114158",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part94",
@@ -21214,12 +21215,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "50451829134",
-    "acquired_at": "2026-12-19T11:31:15.629724+05:30",
-    "expires_at": "2026-12-19T14:04:59.629724+05:30",
-    "target_ep": 93,
-    "target_slot": "2026-12-19 14:00"
   }
 }
