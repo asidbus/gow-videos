@@ -4353,14 +4353,14 @@
       "date_str": "20 Dec (Morning)",
       "title": "Part 95: One Confession Broke Decades Of Silence 🗣️",
       "video_file": "/root/gow/out/drifter_part95.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 95: One Confession Broke Decades Of Silence 🗣️\n\nMoney exposes people faster than anything else. Watch their faces drop.\nShare this with someone who binges short dramas.\n\nFollow @citykahani for Part 96 tonight at 08:00 PM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.775822",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-20T09:29:09.870434+05:30",
+      "instagram_media_id": "18117343934176486",
       "first_comment": "Do you think the missing sister is still alive? Drop your theory!",
-      "first_comment_id": null,
+      "first_comment_id": "17996321117859624",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part95.mp4",
@@ -4380,7 +4380,8 @@
       ],
       "youtube_description": "Part 95: One Confession Broke Decades Of Silence 🗣️\nMoney exposes people faster than anything else. Watch their faces drop.\n\n🔔 Subscribe to @citykahani for Part 96!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18118147868229550"
+      "last_tuned_for_media_id": "18118147868229550",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part96",
@@ -21223,12 +21224,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "50565202999",
-    "acquired_at": "2026-12-20T07:00:43.375336+05:30",
-    "expires_at": "2026-12-20T09:34:59.375336+05:30",
-    "target_ep": 95,
-    "target_slot": "2026-12-20 09:30"
   }
 }
