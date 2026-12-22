@@ -4732,8 +4732,8 @@
       "title": "Part 104: One Mistake At The Gala Ruined Everything 🥂",
       "video_file": "/root/gow/out/drifter_part104.mp4",
       "status": "ready",
-      "language": "hi",
-      "caption": "Part 104: One Mistake At The Gala Ruined Everything 🥂\n\nPower never announces itself loudly. Watch how fast the tables turn.\n\nFollow @citykahani for Part 105 tomorrow at 07:30 PM 🔔\n\n#fantasythriller #secretpower #twistending #dramaclips #reelseries",
+      "language": "en",
+      "caption": "Part 104: One Mistake At The Gala Ruined Everything 🥂\n\nPower never announces itself loudly. Watch how fast the tables turn.\nSave this so you don't lose track before Part 105.\n\nFollow @citykahani for Part 105 tomorrow at 09:30 AM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776246",
       "posted_at": null,
       "instagram_media_id": null,
@@ -4757,7 +4757,9 @@
         "Mini Series",
         "Story Time"
       ],
-      "youtube_description": "Part 104: One Mistake At The Gala Ruined Everything 🥂\nPower never announces itself loudly. Watch how fast the tables turn.\n\n🔔 Subscribe to @citykahani for Part 105!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries"
+      "youtube_description": "Part 104: One Mistake At The Gala Ruined Everything 🥂\nPower never announces itself loudly. Watch how fast the tables turn.\n\n🔔 Subscribe to @citykahani for Part 105!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
+      "optimizer_meta_version": 5,
+      "last_tuned_for_media_id": "18139396627850970"
     },
     {
       "id": "series_drifter_1794014570_part105",
@@ -21188,10 +21190,10 @@
   },
   "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30",
   "optimizer_state": {
-    "last_run_at": "2026-12-22T14:46:47.886515+05:30",
+    "last_run_at": "2026-12-23T02:04:14.886281+05:30",
     "version": 5,
-    "latest_media_id": "18141889426733030",
-    "last_audited_media_id": "18141889426733030",
+    "latest_media_id": "18139396627850970",
+    "last_audited_media_id": "18139396627850970",
     "audited_media_ids": [
       "17981009217174959",
       "18134802793802658",
@@ -21215,7 +21217,8 @@
       "18118147868229550",
       "18117343934176486",
       "18024519125959818",
-      "18141889426733030"
+      "18141889426733030",
+      "18139396627850970"
     ],
     "latest_diagnosis": [
       "high_skip",
@@ -21224,16 +21227,16 @@
       "low_shares"
     ],
     "recent_3_avg": {
-      "views": 149.3,
-      "reach": 115.3,
-      "skip_rate": 36.4,
-      "avg_watch_s": 10.1
+      "views": 121.0,
+      "reach": 88.7,
+      "skip_rate": 37.2,
+      "avg_watch_s": 19.7
     },
     "recommended_slot": "2x_daily (Morning 09:30 / Evening 20:00 IST)",
     "winning_tag_pool": "supernatural_drama",
     "last_changes": {
       "slot_shifted_count": 0,
-      "metadata_updated_count": 6,
+      "metadata_updated_count": 1,
       "video_updated_count": 0
     }
   }
