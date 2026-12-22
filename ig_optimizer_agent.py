@@ -560,8 +560,9 @@ def apply_optimizations(
         return out
 
     # Preserve imminent items within 3.5h (12600s) or actively leased by CloudBridge unless expired
-    anchor_dt = now_ist + datetime.timedelta(minutes=90)
+    valid_times = {s_time for _, s_time, _ in daily_slots}
     preserved_indices = set()
+    latest_preserved_dt = None
     for idx, it in enumerate(upcoming):
         sched = it.get("scheduled_for", "")
         try:
@@ -572,19 +573,37 @@ def apply_optimizations(
         is_leased = lease_ep is not None and it.get("ep_num") == lease_ep and (dt - now_ist).total_seconds() < 36000
         if is_imminent or is_leased:
             preserved_indices.add(idx)
-            if dt > anchor_dt:
-                anchor_dt = dt
+            if latest_preserved_dt is None or dt > latest_preserved_dt:
+                latest_preserved_dt = dt
 
-    to_assign = [it for idx, it in enumerate(upcoming) if idx not in preserved_indices]
-    grid = build_future_slot_grid(anchor_dt + datetime.timedelta(minutes=240), len(to_assign))
-    for it, (dt, s_key, s_label) in zip(to_assign, grid):
-        new_sched = dt.strftime("%Y-%m-%d %H:%M")
-        new_dstr = f"{dt.strftime('%d %b')} ({s_label})"
-        if it.get("scheduled_for") != new_sched or it.get("slot") != s_key:
-            it["scheduled_for"] = new_sched
-            it["slot"] = s_key
-            it["date_str"] = new_dstr
-            changes["slot_shifted_count"] += 1
+    # Only re-grid upcoming items if any non-preserved item has an invalid slot time or duplicate timestamp.
+    # Otherwise leave the schedule untouched so 20:00 IST evening slots are never silently dropped.
+    needs_regrid = False
+    seen_slots = set()
+    for idx, it in enumerate(upcoming):
+        sched = it.get("scheduled_for", "")
+        if sched in seen_slots:
+            needs_regrid = True
+            break
+        seen_slots.add(sched)
+        if idx not in preserved_indices:
+            hhmm = sched[11:16] if len(sched) >= 16 else ""
+            if hhmm not in valid_times:
+                needs_regrid = True
+                break
+
+    if needs_regrid:
+        to_assign = [it for idx, it in enumerate(upcoming) if idx not in preserved_indices]
+        start_after = (latest_preserved_dt + datetime.timedelta(minutes=180)) if latest_preserved_dt else (now_ist + datetime.timedelta(minutes=30))
+        grid = build_future_slot_grid(start_after, len(to_assign))
+        for it, (dt, s_key, s_label) in zip(to_assign, grid):
+            new_sched = dt.strftime("%Y-%m-%d %H:%M")
+            new_dstr = f"{dt.strftime('%d %b')} ({s_label})"
+            if it.get("scheduled_for") != new_sched or it.get("slot") != s_key:
+                it["scheduled_for"] = new_sched
+                it["slot"] = s_key
+                it["date_str"] = new_dstr
+                changes["slot_shifted_count"] += 1
 
     upcoming.sort(key=lambda x: (x.get("scheduled_for", ""), x.get("ep_num", 0)))
 
