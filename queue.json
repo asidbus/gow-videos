@@ -4521,14 +4521,14 @@
       "date_str": "23 Dec (Morning)",
       "title": "Part 99: She Swapped The Briefcase Five Minutes Earlier 🎒",
       "video_file": "/root/gow/out/drifter_part99.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 99: She Swapped The Briefcase Five Minutes Earlier 🎒\n\nNever underestimate someone who stays quiet while everyone else is bragging.\nShare this with someone who binges short dramas.\n\nFollow @citykahani for Part 100 tonight at 08:00 PM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776021",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-23T09:29:09.236345+05:30",
+      "instagram_media_id": "18113813546570139",
       "first_comment": "Who do you side with here—leave your honest take below!",
-      "first_comment_id": null,
+      "first_comment_id": "18140076334737947",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part99.mp4",
@@ -4549,7 +4549,8 @@
       ],
       "youtube_description": "Part 99: She Swapped The Briefcase Five Minutes Earlier 🎒\nNever underestimate someone who stays quiet while everyone else is bragging.\n\n🔔 Subscribe to @citykahani for Part 100!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18141889426733030"
+      "last_tuned_for_media_id": "18141889426733030",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part100",
@@ -21239,12 +21240,5 @@
       "metadata_updated_count": 1,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "51218948203",
-    "acquired_at": "2026-12-23T07:01:01.979529+05:30",
-    "expires_at": "2026-12-23T09:34:59.979529+05:30",
-    "target_ep": 99,
-    "target_slot": "2026-12-23 09:30"
   }
 }
