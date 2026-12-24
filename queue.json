@@ -4904,8 +4904,8 @@
       "title": "Part 108: The Encrypted Drive Unlocked The Final Secret 💾",
       "video_file": "/root/gow/out/drifter_part108.mp4",
       "status": "ready",
-      "language": "hi",
-      "caption": "Part 108: The Encrypted Drive Unlocked The Final Secret 💾\n\nFive years of silence end right here. Could you stay this calm under pressure?\n\nFollow @citykahani for Part 109 tomorrow at 07:30 PM 🔔\n\n#fantasythriller #secretpower #twistending #dramaclips #reelseries",
+      "language": "en",
+      "caption": "Part 108: The Encrypted Drive Unlocked The Final Secret 💾\n\nFive years of silence end right here. Could you stay this calm under pressure?\nSave this so you don't lose track before Part 109.\n\nFollow @citykahani for Part 109 tomorrow at 09:30 AM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776438",
       "posted_at": null,
       "instagram_media_id": null,
@@ -4929,7 +4929,9 @@
         "Mini Series",
         "Story Time"
       ],
-      "youtube_description": "Part 108: The Encrypted Drive Unlocked The Final Secret 💾\nFive years of silence end right here. Could you stay this calm under pressure?\n\n🔔 Subscribe to @citykahani for Part 109!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries"
+      "youtube_description": "Part 108: The Encrypted Drive Unlocked The Final Secret 💾\nFive years of silence end right here. Could you stay this calm under pressure?\n\n🔔 Subscribe to @citykahani for Part 109!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
+      "optimizer_meta_version": 5,
+      "last_tuned_for_media_id": "17930941761200731"
     },
     {
       "id": "series_drifter_1794014570_part109",
@@ -21200,10 +21202,10 @@
   },
   "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30",
   "optimizer_state": {
-    "last_run_at": "2026-12-24T15:33:12.399298+05:30",
+    "last_run_at": "2026-12-25T01:44:51.847575+05:30",
     "version": 5,
-    "latest_media_id": "18136954396885041",
-    "last_audited_media_id": "18136954396885041",
+    "latest_media_id": "17930941761200731",
+    "last_audited_media_id": "17930941761200731",
     "audited_media_ids": [
       "17981009217174959",
       "18134802793802658",
@@ -21231,7 +21233,8 @@
       "18139396627850970",
       "18113813546570139",
       "17986192053170433",
-      "18136954396885041"
+      "18136954396885041",
+      "17930941761200731"
     ],
     "latest_diagnosis": [
       "high_skip",
@@ -21240,16 +21243,16 @@
       "low_shares"
     ],
     "recent_3_avg": {
-      "views": 130.0,
-      "reach": 98.0,
-      "skip_rate": 36.2,
-      "avg_watch_s": 11.0
+      "views": 103.3,
+      "reach": 77.7,
+      "skip_rate": 37.3,
+      "avg_watch_s": 12.9
     },
     "recommended_slot": "2x_daily (Morning 09:30 / Evening 20:00 IST)",
     "winning_tag_pool": "supernatural_drama",
     "last_changes": {
       "slot_shifted_count": 0,
-      "metadata_updated_count": 6,
+      "metadata_updated_count": 1,
       "video_updated_count": 0
     }
   },
