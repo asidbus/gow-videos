@@ -21197,9 +21197,9 @@
     }
   ],
   "last_relay_handoff": {
-    "timestamp": "2026-12-25T07:00:06.311340+05:30",
-    "target_ep": 103,
-    "target_slot": "2026-12-25 09:30"
+    "timestamp": "2026-12-25T12:31:59.363500+05:30",
+    "target_ep": 104,
+    "target_slot": "2026-12-25 20:00"
   },
   "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30",
   "optimizer_state": {
@@ -21256,12 +21256,5 @@
       "metadata_updated_count": 1,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "51721093726",
-    "acquired_at": "2026-12-25T09:31:52.600131+05:30",
-    "expires_at": "2026-12-25T12:36:52.600131+05:30",
-    "target_ep": 104,
-    "target_slot": "2026-12-25 20:00"
   }
 }
