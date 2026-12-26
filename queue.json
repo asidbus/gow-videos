@@ -5076,8 +5076,8 @@
       "title": "Part 112: The Trust Fund Belonged To Someone Else 🏛️",
       "video_file": "/root/gow/out/drifter_part112.mp4",
       "status": "ready",
-      "language": "hi",
-      "caption": "Part 112: The Trust Fund Belonged To Someone Else 🏛️\n\nShe knew they were lying the entire time—she just waited for the right moment.\n\nFollow @citykahani for Part 113 tomorrow at 07:30 PM 🔔\n\n#fantasythriller #secretpower #twistending #dramaclips #reelseries",
+      "language": "en",
+      "caption": "Part 112: The Trust Fund Belonged To Someone Else 🏛️\n\nShe knew they were lying the entire time—she just waited for the right moment.\nSave this so you don't lose track before Part 113.\n\nFollow @citykahani for Part 113 tomorrow at 09:30 AM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776628",
       "posted_at": null,
       "instagram_media_id": null,
@@ -5101,7 +5101,9 @@
         "Mini Series",
         "Story Time"
       ],
-      "youtube_description": "Part 112: The Trust Fund Belonged To Someone Else 🏛️\nShe knew they were lying the entire time—she just waited for the right moment.\n\n🔔 Subscribe to @citykahani for Part 113!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries"
+      "youtube_description": "Part 112: The Trust Fund Belonged To Someone Else 🏛️\nShe knew they were lying the entire time—she just waited for the right moment.\n\n🔔 Subscribe to @citykahani for Part 113!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
+      "optimizer_meta_version": 5,
+      "last_tuned_for_media_id": "18228184687343509"
     },
     {
       "id": "series_drifter_1794014570_part113",
@@ -21212,12 +21214,11 @@
   },
   "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30",
   "optimizer_state": {
-    "last_run_at": "2026-12-26T15:28:45.334021+05:30",
+    "last_run_at": "2026-12-27T01:26:25.737952+05:30",
     "version": 5,
-    "latest_media_id": "18008874192040714",
-    "last_audited_media_id": "18008874192040714",
+    "latest_media_id": "18228184687343509",
+    "last_audited_media_id": "18228184687343509",
     "audited_media_ids": [
-      "18134802793802658",
       "18122468989778355",
       "17981050508935736",
       "18123140762281770",
@@ -21246,25 +21247,25 @@
       "17930941761200731",
       "18182429548444976",
       "17895300621624412",
-      "18008874192040714"
+      "18008874192040714",
+      "18228184687343509"
     ],
     "latest_diagnosis": [
-      "high_skip",
       "low_reach",
       "low_saves",
       "low_shares"
     ],
     "recent_3_avg": {
-      "views": 129.7,
-      "reach": 112.0,
-      "skip_rate": 33.6,
-      "avg_watch_s": 10.6
+      "views": 97.0,
+      "reach": 81.0,
+      "skip_rate": 31.5,
+      "avg_watch_s": 12.4
     },
     "recommended_slot": "2x_daily (Morning 09:30 / Evening 20:00 IST)",
     "winning_tag_pool": "supernatural_drama",
     "last_changes": {
       "slot_shifted_count": 0,
-      "metadata_updated_count": 6,
+      "metadata_updated_count": 1,
       "video_updated_count": 0
     }
   },
