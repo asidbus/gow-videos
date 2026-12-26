@@ -21208,7 +21208,7 @@
     }
   ],
   "last_relay_handoff": {
-    "timestamp": "2026-12-26T23:01:42.362180+05:30",
+    "timestamp": "2026-12-27T02:02:41.009362+05:30",
     "target_ep": 107,
     "target_slot": "2026-12-27 09:30"
   },
@@ -21268,12 +21268,5 @@
       "metadata_updated_count": 1,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "51983038308",
-    "acquired_at": "2026-12-26T23:02:34.536851+05:30",
-    "expires_at": "2026-12-27T02:07:34.536851+05:30",
-    "target_ep": 107,
-    "target_slot": "2026-12-27 09:30"
   }
 }
