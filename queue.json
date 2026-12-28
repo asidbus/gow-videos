@@ -4951,14 +4951,14 @@
       "date_str": "28 Dec (Morning)",
       "title": "Part 109: He Walked Out Leaving Their Empire In Ruins 💥",
       "video_file": "/root/gow/out/drifter_part109.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 109: He Walked Out Leaving Their Empire In Ruins 💥\n\nNever underestimate someone who stays quiet while everyone else is bragging.\nShare this with someone who binges short dramas.\n\nFollow @citykahani for Part 110 tonight at 08:00 PM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776491",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-28T09:29:06.938313+05:30",
+      "instagram_media_id": "18657837304007080",
       "first_comment": "Who do you side with here—leave your honest take below!",
-      "first_comment_id": null,
+      "first_comment_id": "18138480808814941",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part109.mp4",
@@ -4979,7 +4979,8 @@
       ],
       "youtube_description": "Part 109: He Walked Out Leaving Their Empire In Ruins 💥\nNever underestimate someone who stays quiet while everyone else is bragging.\n\n🔔 Subscribe to @citykahani for Part 110!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18141743896768001"
+      "last_tuned_for_media_id": "18141743896768001",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part110",
@@ -21275,12 +21276,5 @@
       "metadata_updated_count": 1,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "52202662029",
-    "acquired_at": "2026-12-28T07:00:56.996171+05:30",
-    "expires_at": "2026-12-28T09:34:59.996171+05:30",
-    "target_ep": 109,
-    "target_slot": "2026-12-28 09:30"
   }
 }
