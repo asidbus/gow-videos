@@ -4994,14 +4994,14 @@
       "date_str": "28 Dec (Evening)",
       "title": "Part 110: They Begged For A Deal He Already Rejected ❌",
       "video_file": "/root/gow/out/drifter_part110.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 110: They Begged For A Deal He Already Rejected ❌\n\nEvery polite smile in this room hides a knife. Wait until the truth comes out.\nSave this so you don't lose track before Part 111.\n\nFollow @citykahani for Part 111 tomorrow at 09:30 AM IST 🔔\n\n#supernaturaldrama #hiddenpower #plottwist #dramashorts #reelseries",
       "created_at": "2026-11-10T10:56:19.776537",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-28T19:59:10.810178+05:30",
+      "instagram_media_id": "18167554948435542",
       "first_comment": "Who is playing the smartest game in this scene?",
-      "first_comment_id": null,
+      "first_comment_id": "17956452594361272",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part110.mp4",
@@ -5022,7 +5022,8 @@
       ],
       "youtube_description": "Part 110: They Begged For A Deal He Already Rejected ❌\nEvery polite smile in this room hides a knife. Wait until the truth comes out.\n\n🔔 Subscribe to @citykahani for Part 111!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18657837304007080"
+      "last_tuned_for_media_id": "18657837304007080",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part111",
@@ -21278,12 +21279,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "52290389189",
-    "acquired_at": "2026-12-28T17:31:03.491115+05:30",
-    "expires_at": "2026-12-28T20:04:59.491115+05:30",
-    "target_ep": 110,
-    "target_slot": "2026-12-28 20:00"
   }
 }
