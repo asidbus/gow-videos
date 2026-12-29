@@ -5334,8 +5334,8 @@
       "title": "Part 118: When Fake Friends Vanish After One Lawsuit 📉",
       "video_file": "/root/gow/out/drifter_part118.mp4",
       "status": "ready",
-      "language": "hi",
-      "caption": "Part 118: When Fake Friends Vanish After One Lawsuit 📉\n\nFive years of silence end right here. Could you stay this calm under pressure?\n\nFollow @citykahani for Part 119 tomorrow at 07:30 PM 🔔\n\n#supernaturaldrama #hiddenpower #royalblood #dramashorts #storytime",
+      "language": "en",
+      "caption": "Part 118: When Fake Friends Vanish After One Lawsuit 📉\n\nFive years of silence end right here. Could you stay this calm under pressure?\nSave this so you don't lose track before Part 119.\n\nFollow @citykahani for Part 119 tomorrow at 09:30 AM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776905",
       "posted_at": null,
       "instagram_media_id": null,
@@ -5359,7 +5359,9 @@
         "Mini Series",
         "Story Time"
       ],
-      "youtube_description": "Part 118: When Fake Friends Vanish After One Lawsuit 📉\nFive years of silence end right here. Could you stay this calm under pressure?\n\n🔔 Subscribe to @citykahani for Part 119!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries"
+      "youtube_description": "Part 118: When Fake Friends Vanish After One Lawsuit 📉\nFive years of silence end right here. Could you stay this calm under pressure?\n\n🔔 Subscribe to @citykahani for Part 119!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
+      "optimizer_meta_version": 5,
+      "last_tuned_for_media_id": "18024077153952623"
     },
     {
       "id": "series_drifter_1794014570_part119",
@@ -21230,12 +21232,11 @@
   },
   "cloud_relay_ping": "2026-11-16T18:58:00.300805+05:30",
   "optimizer_state": {
-    "last_run_at": "2026-12-29T14:01:26.671439+05:30",
+    "last_run_at": "2026-12-30T02:03:24.534633+05:30",
     "version": 5,
-    "latest_media_id": "18178927147507619",
-    "last_audited_media_id": "18178927147507619",
+    "latest_media_id": "18024077153952623",
+    "last_audited_media_id": "18024077153952623",
     "audited_media_ids": [
-      "18228338212339321",
       "18657349030003434",
       "18002082081019754",
       "18115289051264216",
@@ -21264,7 +21265,8 @@
       "18140540689676083",
       "18657837304007080",
       "18167554948435542",
-      "18178927147507619"
+      "18178927147507619",
+      "18024077153952623"
     ],
     "latest_diagnosis": [
       "high_skip",
@@ -21273,16 +21275,16 @@
       "low_shares"
     ],
     "recent_3_avg": {
-      "views": 57.0,
-      "reach": 45.7,
-      "skip_rate": 49.9,
-      "avg_watch_s": 9.0
+      "views": 76.0,
+      "reach": 62.0,
+      "skip_rate": 51.8,
+      "avg_watch_s": 7.4
     },
     "recommended_slot": "2x_daily (Morning 09:30 / Evening 20:00 IST)",
     "winning_tag_pool": "supernatural_drama",
     "last_changes": {
       "slot_shifted_count": 0,
-      "metadata_updated_count": 6,
+      "metadata_updated_count": 1,
       "video_updated_count": 0
     }
   }
