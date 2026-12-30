@@ -5123,14 +5123,14 @@
       "date_str": "30 Dec (Morning)",
       "title": "Part 113: When The Innocent Victim Turns The Tables 🔄",
       "video_file": "/root/gow/out/drifter_part113.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 113: When The Innocent Victim Turns The Tables 🔄\n\nThey pushed the one person who had nothing left to lose.\nShare this with someone who binges short dramas.\n\nFollow @citykahani for Part 114 tonight at 08:00 PM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776672",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2026-12-30T09:29:09.429511+05:30",
+      "instagram_media_id": "18409623250207550",
       "first_comment": "Would you forgive family after a betrayal like this? Yes or No?",
-      "first_comment_id": null,
+      "first_comment_id": "17879143239639585",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part113.mp4",
@@ -5151,7 +5151,8 @@
       ],
       "youtube_description": "Part 113: When The Innocent Victim Turns The Tables 🔄\nThey pushed the one person who had nothing left to lose.\n\n🔔 Subscribe to @citykahani for Part 114!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18178927147507619"
+      "last_tuned_for_media_id": "18178927147507619",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part114",
@@ -21287,12 +21288,5 @@
       "metadata_updated_count": 1,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "52655020507",
-    "acquired_at": "2026-12-30T07:01:19.108281+05:30",
-    "expires_at": "2026-12-30T09:35:00.108281+05:30",
-    "target_ep": 113,
-    "target_slot": "2026-12-30 09:30"
   }
 }
