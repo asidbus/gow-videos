@@ -5338,14 +5338,14 @@
       "date_str": "01 Jan (Evening)",
       "title": "Part 118: When Fake Friends Vanish After One Lawsuit 📉",
       "video_file": "/root/gow/out/drifter_part118.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 118: When Fake Friends Vanish After One Lawsuit 📉\n\nFive years of silence end right here. Could you stay this calm under pressure?\nSave this so you don't lose track before Part 119.\n\nFollow @citykahani for Part 119 tomorrow at 09:30 AM IST 🔔\n\n#supernaturaldrama #hiddenpower #plottwist #dramashorts #reelseries",
       "created_at": "2026-11-10T10:56:19.776905",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2027-01-01T19:59:09.858580+05:30",
+      "instagram_media_id": "17941592046422151",
       "first_comment": "Was that move ruthless or completely justified?",
-      "first_comment_id": null,
+      "first_comment_id": "18497721043115119",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part118.mp4",
@@ -5366,7 +5366,8 @@
       ],
       "youtube_description": "Part 118: When Fake Friends Vanish After One Lawsuit 📉\nFive years of silence end right here. Could you stay this calm under pressure?\n\n🔔 Subscribe to @citykahani for Part 119!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18050462846838735"
+      "last_tuned_for_media_id": "18050462846838735",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part119",
@@ -21302,12 +21303,5 @@
       "metadata_updated_count": 6,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "53135374711",
-    "acquired_at": "2027-01-01T17:30:49.691581+05:30",
-    "expires_at": "2027-01-01T20:04:59.691581+05:30",
-    "target_ep": 118,
-    "target_slot": "2027-01-01 20:00"
   }
 }
