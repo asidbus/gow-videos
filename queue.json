@@ -5295,14 +5295,14 @@
       "date_str": "01 Jan (Morning)",
       "title": "Part 117: He Traded Everything Just To Find Her Alive ❤️‍🔥",
       "video_file": "/root/gow/out/drifter_part117.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 117: He Traded Everything Just To Find Her Alive ❤️‍🔥\n\nThey thought they had already won—until one detail ruined their entire plan.\nShare this with someone who binges short dramas.\n\nFollow @citykahani for Part 118 tonight at 08:00 PM IST 🔔\n\n#revengedrama #secretidentity #dramaclips #shortdrama #cliffhanger",
       "created_at": "2026-11-10T10:56:19.776861",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2027-01-01T09:29:09.282689+05:30",
+      "instagram_media_id": "18050462846838735",
       "first_comment": "Which line hit the hardest in this scene?",
-      "first_comment_id": null,
+      "first_comment_id": "18121838810115731",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part117.mp4",
@@ -5323,7 +5323,8 @@
       ],
       "youtube_description": "Part 117: He Traded Everything Just To Find Her Alive ❤️‍🔥\nThey thought they had already won—until one detail ruined their entire plan.\n\n🔔 Subscribe to @citykahani for Part 118!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18153506254568758"
+      "last_tuned_for_media_id": "18153506254568758",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part118",
@@ -21298,12 +21299,5 @@
       "metadata_updated_count": 1,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "53069459307",
-    "acquired_at": "2027-01-01T07:01:11.291072+05:30",
-    "expires_at": "2027-01-01T09:34:59.291072+05:30",
-    "target_ep": 117,
-    "target_slot": "2027-01-01 09:30"
   }
 }
