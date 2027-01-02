@@ -5381,14 +5381,14 @@
       "date_str": "02 Jan (Morning)",
       "title": "Part 119: The Heir Took Back Every Inch Of Territory 🗺️",
       "video_file": "/root/gow/out/drifter_part119.mp4",
-      "status": "ready",
+      "status": "posted",
       "language": "en",
       "caption": "Part 119: The Heir Took Back Every Inch Of Territory 🗺️\n\nNever underestimate someone who stays quiet while everyone else is bragging.\nShare this with someone who binges short dramas.\n\nFollow @citykahani for Part 120 tonight at 08:00 PM IST 🔔\n\n#dramaseries #twistending #microdrama #secretpower #watchtillend",
       "created_at": "2026-11-10T10:56:19.776948",
-      "posted_at": null,
-      "instagram_media_id": null,
+      "posted_at": "2027-01-02T09:29:09.454691+05:30",
+      "instagram_media_id": "18137978422773848",
       "first_comment": "Who do you side with here—leave your honest take below!",
-      "first_comment_id": null,
+      "first_comment_id": "18201618001353165",
       "account": "citykahani",
       "cta_handle": "@citykahani",
       "video_filename": "series_drifter_1794014570_part119.mp4",
@@ -5409,7 +5409,8 @@
       ],
       "youtube_description": "Part 119: The Heir Took Back Every Inch Of Territory 🗺️\nNever underestimate someone who stays quiet while everyone else is bragging.\n\n🔔 Subscribe to @citykahani for Part 120!\n\n#Shorts #DarkFantasy #PlotTwist #HiddenIdentity #ThrillerShorts #MiniSeries",
       "optimizer_meta_version": 5,
-      "last_tuned_for_media_id": "18050462846838735"
+      "last_tuned_for_media_id": "18050462846838735",
+      "is_ai_generated": true
     },
     {
       "id": "series_drifter_1794014570_part120",
@@ -21305,12 +21306,5 @@
       "metadata_updated_count": 1,
       "video_updated_count": 0
     }
-  },
-  "cloud_bridge_lease": {
-    "holder_run_id": "53229736620",
-    "acquired_at": "2027-01-02T07:00:53.179537+05:30",
-    "expires_at": "2027-01-02T09:35:00.179537+05:30",
-    "target_ep": 119,
-    "target_slot": "2027-01-02 09:30"
   }
 }
